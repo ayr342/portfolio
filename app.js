@@ -13,10 +13,10 @@
   /* ================= DATA ================= */
   const P = [
     {
-      id: "anchor", no: "01", ord: 1, shelf: "projects", title: "Anchor", cat: "assistive", catLabel: "Accessibility", book: { c: "#d9531e", ink: "#fff7f0", h: 92, w: 52, mark: "01" },
+      id: "anchor", no: "01", ord: 1, shelf: "projects", title: "Anchor", cat: "assistive", catLabel: "Accessibility", book: { c: "#e4531f", ink: "#ffe8c9", h: 92, w: 52, mark: "01" },
       sub: "Universal seal opener for people with Muscular Dystrophy",
       cover: "anchor-hero", pos: "50% 50%", thumb: "anchor-hero",
-      box: { bg: "#1b1b1a", fg: "#f1eee8", band: "#e2621b" }, accent: "#d9531e",
+      box: { bg: "#1b1b1a", fg: "#f1eee8", band: "#e2621b" }, accent: "#d4531c",
       meta: [["Focus", "Accessibility"], ["Type", "Assistive device"], ["Mechanism", "Spur-gear torque"], ["Scope", "Research → CAD → Render"]],
       blocks: [
         { t: "split", n: "01", label: "The problem", lead: "Standard caps demand grip force and wrist rotation that people with Muscular Dystrophy often don't have.",
@@ -35,10 +35,10 @@
       ],
     },
     {
-      id: "terragrip", no: "04", ord: 4, shelf: "projects", title: "TerraGrip", cat: "assistive", catLabel: "Ergonomics", book: { c: "#2f5d34", ink: "#eef2e6", h: 96, w: 50, mark: "04" },
+      id: "terragrip", no: "04", ord: 4, shelf: "projects", title: "TerraGrip", cat: "assistive", catLabel: "Ergonomics", book: { c: "#2b1d14", ink: "#d2e77e", h: 96, w: 50, mark: "04" },
       sub: "Ergonomic gardening trowel for elderly gardeners",
       cover: "terragrip-cover", pos: "50% 50%", thumb: "terragrip-cover",
-      box: { bg: "#2d4f31", fg: "#eef2e6", band: "#a9cf8c" }, accent: "#2f7a37",
+      box: { bg: "#2d4f31", fg: "#eef2e6", band: "#a9cf8c" }, accent: "#5f7a1f",
       meta: [["Focus", "Ergonomics"], ["Users", "Elderly gardeners"], ["Research", "3 interviews + observation"], ["Scope", "Research → Prototype → Render"]],
       blocks: [
         { t: "split", n: "01", label: "Research", lead: "Interviews and observations with three gardeners explored what goes wrong when using a trowel." },
@@ -58,10 +58,10 @@
       ],
     },
     {
-      id: "edgeside", no: "02", ord: 2, shelf: "projects", title: "EdgeSide", cat: "furniture", catLabel: "Form exploration", book: { c: "#5e3d2a", ink: "#f4e9dc", h: 100, w: 46, mark: "02" },
+      id: "edgeside", no: "02", ord: 2, shelf: "projects", title: "EdgeSide", cat: "furniture", catLabel: "Form exploration", book: { c: "#c3301f", ink: "#f6dfb6", h: 100, w: 46, mark: "02" },
       sub: "Adaptive side table for small-space living",
       cover: "edgeside-cover", pos: "50% 50%", thumb: "edgeside-cover",
-      box: { bg: "#5e3d2a", fg: "#f4e9dc", band: "#d8b88d" }, accent: "#c42a2a",
+      box: { bg: "#5e3d2a", fg: "#f4e9dc", band: "#d8b88d" }, accent: "#c3301f",
       meta: [["Focus", "Form exploration"], ["Type", "Furniture"], ["Mechanism", "Tongue-and-groove slide"], ["Materials", "Oak · Walnut"]],
       blocks: [
         { t: "split", n: "01", label: "The problem", lead: "Static furniture is inefficient in compact homes. It takes up the same space whether or not you're using it.",
@@ -82,10 +82,10 @@
       ],
     },
     {
-      id: "flowsofa", no: "03", ord: 3, shelf: "projects", title: "FlowSofa", cat: "furniture", catLabel: "Form exploration", book: { c: "#d8cdb8", ink: "#3a2a22", h: 84, w: 58, mark: "03" },
+      id: "flowsofa", no: "03", ord: 3, shelf: "projects", title: "FlowSofa", cat: "furniture", catLabel: "Form exploration", book: { c: "#2645b4", ink: "#f7e7a2", h: 84, w: 58, mark: "03" },
       sub: "A wave-form sofa with storage built into the dips",
       cover: "flowsofa-hero", pos: "40% 50%", thumb: "flowsofa-hero", fit: true,
-      box: { bg: "#e4dccd", fg: "#3a2a22", band: "#9b2c1f" }, accent: "#9b2c1f",
+      box: { bg: "#e4dccd", fg: "#3a2a22", band: "#9b2c1f" }, accent: "#2645b4",
       meta: [["Focus", "Form exploration"], ["Keywords", "Comfort · Abstract · Wavy · Multipurpose"], ["Type", "Modular seating"], ["Postures", "Up to 12+ comfy positions"]],
       blocks: [
         { t: "split", n: "01", label: "What we were exploring", lead: "Furniture shaped by four keywords: comfort, abstract, wavy, multipurpose. The goal was to explore form freely and see what a sofa could become." },
@@ -101,11 +101,11 @@
       ],
     },
     {
-      id: "watch", no: "05", ord: 5, shelf: "projects", title: "Shukti & Tāra", cat: "lifestyle", catLabel: "Watch design", book: { c: "#1f2340", ink: "#e2c98f", h: 88, w: 54, mark: "05" },
+      id: "watch", no: "05", ord: 5, shelf: "projects", title: "Shukti & Tāra", cat: "lifestyle", catLabel: "Watch design", book: { c: "#3a2e29", ink: "#c9a35e", h: 88, w: 54, mark: "05" },
       sub: "Everyday timepieces for the modern cultural woman",
       cover: "shukti-hero", pos: "58% 50%", thumb: "watch-life2",
       bookImgs: [["shukti-form", "Shukti"], ["tara-form", "Tāra"]],
-      box: { bg: "#1f2340", fg: "#efe6d2", band: "#c9a96b" }, accent: "#a8803f",
+      box: { bg: "#1f2340", fg: "#efe6d2", band: "#c9a96b" }, accent: "#a27c3d",
       meta: [["Focus", "Watch design"], ["User", "Modern cultural woman, 27–36"], ["Collection", "2 watches × 4 colourways"], ["Idea", "Heritage, worn quietly"]],
       blocks: [
         { t: "split", n: "01", label: "Who she is", lead: "She moves between a design review and a family sangeet in the same day, and wants one watch that belongs in both rooms.",
@@ -123,7 +123,7 @@
     },
     {
       id: "packaging", no: "06", ord: 6, shelf: "projects", title: "Pen Packaging", spine: "Packaging", cat: "packaging", catLabel: "Packaging design",
-      book: { c: "#161514", ink: "#e8c66a", h: 80, w: 48, mark: "06", pose: "lean" },
+      book: { c: "#0b0b0b", ink: "#cfae62", h: 80, w: 48, mark: "06", pose: "lean" },
       sub: "A layered unboxing for a Montblanc rollerball pen",
       cover: "pk-final2", pos: "50% 50%", thumb: "pk-sec2", accent: "#b8901f",
       meta: [["Focus", "Packaging design"], ["Team", "Harshith Iyer, Aryan Pillai, Ashay Bandvalkar"], ["Audience", "Gift buyers and collectors, 30 to 65"], ["Scope", "Primary and secondary packaging"]],
@@ -598,8 +598,8 @@
           <rect x="140" y="86" width="250" height="34" rx="3" fill="#d6b88f"/>
           <rect x="140" y="86" width="250" height="5" fill="#e6cda8"/>
           <rect x="156" y="120" width="12" height="116" fill="#3d2a1f"/><rect x="362" y="120" width="12" height="116" fill="#3d2a1f"/>
-          <text x="265" y="74" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="11" letter-spacing="1" fill="#6d6a63">OAK MAIN TOP</text>
-          <text id="esLabel" x="400" y="146" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="11" letter-spacing="1" fill="#6d6a63" opacity="0">WALNUT SLIDE</text>
+          <text x="265" y="74" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52">OAK MAIN TOP</text>
+          <text id="esLabel" x="400" y="146" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52" opacity="0">WALNUT SLIDE</text>
         </svg>
         <div><p class="lbl">Usable surface</p><div class="readout"><span id="esOut">+0%</span><small>illustrative</small></div>
           <p>The walnut top rides out on a tongue-and-groove rail, carrying its own pair of legs.</p>

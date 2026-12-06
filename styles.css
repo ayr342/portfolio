@@ -13,8 +13,8 @@ html, body { background: #eeeae3; }
   --accent: #d4531c;
   --dark: #161412;
 
-  --serif: "Manrope", system-ui, sans-serif;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Archivo", system-ui, sans-serif;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --pad: clamp(20px, 4vw, 56px);
   --max: 1360px;
@@ -771,3 +771,56 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 32px; curs
 .watch-sec .c-fig img, .watch-sec .c-grid.cover .c-fig img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: var(--r); }
 .watch-sec .c-fig figcaption { position: static; background: none; padding: 8px 0 0; }
 @media (max-width: 767px) { .watch-name { font: 600 36px/40px var(--sans); } }
+
+/* ================= Unified system: the shell speaks the same language as the showcases =================
+   Archivo throughout, wide uppercase headlines, uppercase pill buttons, dotted rules.
+   Each project keeps its own palette; the four miscellaneous pages take theirs from their book. */
+:root { --dot: rgba(28, 26, 23, .5); }
+body { font-variation-settings: "wdth" 100; }
+.heading-1, .heading-2, .heading-3, .step-no, .step h3, .fb-page h3, .fb-front h3, .c-title, .c-next h3, .watch-name, .variant-body h3, .pc-name, .pc-stamp span, .row-title {
+  font-family: var(--sans); font-variation-settings: "wdth" 125; font-weight: 700; font-style: normal;
+  text-transform: uppercase; letter-spacing: -.02em; line-height: .92;
+}
+.hero .heading-1 { font-size: clamp(36px, 3.6vw, 56px); line-height: .92; }
+.heading-2 { font-size: clamp(32px, 3.6vw, 56px); line-height: .92; }
+.step h3 { font-size: clamp(20px, 1.8vw, 28px); line-height: 1; }
+.fb-page h3, .fb-front h3 { font-size: 28px; line-height: .95; }
+.c-title { font-size: clamp(48px, 8vw, 132px); line-height: .88; }
+.c-next h3 { font-size: clamp(36px, 5vw, 80px); }
+.tag-text, .c-quote, .c-sub { font-family: var(--sans); font-variation-settings: "wdth" 112; font-weight: 500; font-style: normal; letter-spacing: -.015em; }
+
+/* pills, as in the showcases */
+.btn, .btn-sm, .glass-item, .case-close, .link-arrow, .cx-tag {
+  font-family: var(--sans); font-variation-settings: "wdth" 112; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: 12px; line-height: 16px;
+}
+.btn { min-height: 44px; padding: 8px 18px; border-radius: 9999px; }
+@media (min-width: 768px) {
+  .nav-links a { font-variation-settings: "wdth" 112; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: 12px; line-height: 16px; }
+  .brand { font-variation-settings: "wdth" 112; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .02em; }
+}
+@media (max-width: 767px) { .nav-links a { font-variation-settings: "wdth" 125; font-weight: 700; text-transform: uppercase; } }
+
+/* dotted rules instead of hairlines */
+.row { border-bottom: 2px dotted var(--dot); }
+.step { box-shadow: none !important; border-top: 2px dotted var(--dot); }
+.step:last-child { border-bottom: 2px dotted var(--dot); }
+.c-meta div { border-top: 2px dotted var(--rule); }
+.footer { border-top: 2px dotted var(--dot); }
+
+/* the glass bar is the one way around every project page */
+.case .case-bar { display: none; }
+.case .glass { display: flex; }
+
+/* miscellaneous pages (Sketching, 3D Modelling, Résumé, About): full colour from their own book */
+.case.is-themed {
+  --sheet: var(--cbg); --paper: var(--cbg); --paper-2: color-mix(in oklab, var(--cbg) 86%, var(--cfg));
+  --ink: var(--cfg); --ink-2: var(--cfg); --muted: color-mix(in oklab, var(--cfg) 72%, var(--cbg));
+  --line: color-mix(in oklab, var(--cfg) 28%, transparent); --rule: var(--cfg); --dot: color-mix(in oklab, var(--cfg) 55%, transparent);
+  background: var(--cbg); color: var(--cfg);
+}
+.case.is-themed .c-hero { padding-top: 112px; }
+.case.is-themed ::selection { background: var(--cfg); color: var(--cbg); }
+.case.is-themed .btn { background: var(--cfg); color: var(--cbg); }
+.row-title { font-size: clamp(24px, 2.4vw, 40px); min-width: 0; overflow-wrap: anywhere; }
+.fb-page h3, .fb-front h3 { overflow-wrap: anywhere; }
+@media (max-width: 767px) { .fb-page h3, .fb-front h3 { font-size: 20px; font-variation-settings: "wdth" 100; } }

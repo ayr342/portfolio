@@ -1,0 +1,449 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anchor: universal seal opener — Aryan Pillai</title><meta name="description" content="A universal seal opener for people with muscular dystrophy. Industrial design project by Aryan Pillai.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.1.0/wdth.css">
+<style>
+/* shared showcase system */
+/* Aryan Pillai — product showcase system */
+:root{
+  --bg:#E8501C; --fg:#FFE6C7; --ink:#1E120B; --soft:color-mix(in oklab,var(--fg) 78%,var(--bg));
+  --pad:clamp(20px,4vw,56px);
+  --max:1320px;
+  --font:"Archivo Variable","Archivo",ui-sans-serif,system-ui,sans-serif;
+  --wd:125; /* display width */
+  --dw:820; /* display weight */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--fg) var(--bg);scrollbar-width:thin}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:clamp(16px,1.05vw,18px);line-height:1.55;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:999px}
+
+/* paper grain, like the reference's printed texture */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.no-grain::before{opacity:.09;mix-blend-mode:screen}
+
+/* ---------- type ---------- */
+.display{font-variation-settings:"wdth" var(--wd);font-weight:var(--dw);text-transform:uppercase;line-height:.86;letter-spacing:-.025em;text-wrap:balance}
+.d-xxl{font-size:clamp(64px,15.5vw,250px)}
+.d-xl{font-size:clamp(52px,10vw,168px)}
+.d-l{font-size:clamp(40px,6.6vw,112px)}
+.d-m{font-size:clamp(32px,4.2vw,68px)}
+.d-s{font-size:clamp(24px,2.4vw,38px);line-height:.95}
+.lede{font-size:clamp(18px,1.5vw,24px);line-height:1.4;max-width:34ch;text-wrap:pretty}
+.small{font-size:13px;line-height:1.4;letter-spacing:.01em}
+.meta{font-size:14px;line-height:1.35;max-width:24ch;color:var(--soft)}
+p{max-width:62ch;text-wrap:pretty}
+.muted{color:var(--soft)}
+
+/* ---------- chrome ---------- */
+.nav{position:fixed;inset:16px var(--pad) auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav__group{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.5em;height:44px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-size:12px;font-weight:700;font-variation-settings:"wdth" 112;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;transition:transform .5s var(--ease),background .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill:active{transform:translateY(0) scale(.97)}
+.pill[aria-current="page"]{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.pill--big{height:56px;padding:0 26px;font-size:13px}
+.pill svg{width:16px;height:16px}
+.nav__name{font-size:12px}
+@media (max-width:1240px){.nav__projects{display:none}}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.rule{height:0;border:0;border-top:2px dotted var(--fg);opacity:.9}
+section{position:relative}
+.sec{padding:clamp(88px,12vw,180px) 0}
+.sec--tight{padding:clamp(56px,7vw,100px) 0}
+
+/* ---------- tumble: pinned product over scrolling beats ---------- */
+.tumble{position:relative}
+.tumble__stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:2;pointer-events:none;overflow:hidden}
+.tumble__obj{position:relative;width:var(--objw,min(58vw,680px));will-change:transform}
+.tumble__obj img{width:100%;filter:drop-shadow(0 38px 36px rgb(0 0 0 / .32)) drop-shadow(0 8px 10px rgb(0 0 0 / .18))}
+.tumble__obj img+img{position:absolute;inset:0;margin:auto;height:auto;top:50%;transform:translateY(-50%)}
+.tumble__obj img:not(.is-on){opacity:0}
+.tumble__beats{margin-top:-100vh;margin-top:-100svh;position:relative;z-index:1}
+.beat{min-height:115vh;min-height:115svh;display:flex;align-items:center;padding:110px var(--pad) 60px;position:relative}
+.beat--hero{min-height:100vh;min-height:100svh;flex-direction:column;align-items:stretch;justify-content:space-between;padding-top:92px;padding-bottom:28px}
+.beat__copy{max-width:var(--max);width:100%;margin:0 auto}
+.beat--right .beat__copy{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.beat--center .beat__copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.beat__copy p{margin-top:22px}
+.beat .over{position:relative;z-index:3}
+
+.hero__top{text-align:center}
+.hero__top p{margin-inline:auto}
+.hero__kicker{font-size:12px;font-weight:600;margin-bottom:10px;color:var(--soft)}
+.hero__title{display:block}
+.hero__sub{margin-top:.18em}
+.hero__bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;position:relative;z-index:3}
+.hero__bottom .meta{color:var(--fg)}
+.hero__line{margin:14px 0 6px}
+.split-letters span{display:inline-block}
+
+/* ---------- content blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.grid2--top{align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px clamp(24px,5vw,80px);align-items:flex-end;margin-bottom:clamp(40px,6vw,80px)}.head>.display{flex:0 1 auto;max-width:100%}.head>p{flex:0 1 380px;margin:0}@media (max-width:600px){.head>.display{font-size:clamp(28px,8.6vw,40px)}}
+.head p{color:var(--soft)}
+@media (max-width:860px){.head{grid-template-columns:1fr}}
+
+.facts{list-style:none;display:grid;gap:0}
+.facts li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:22px 0;border-top:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+.facts li:last-child{border-bottom:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+.facts h3{font-size:clamp(18px,1.5vw,22px);font-weight:700;font-variation-settings:"wdth" 112;line-height:1.15;margin-bottom:4px}
+.facts p{color:var(--soft);font-size:.95em}
+.ico{width:56px;height:56px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center}
+.ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(20px,3vw,40px)}
+.steps li{display:flex;flex-direction:column;gap:14px}
+.steps .n{font-variation-settings:"wdth" 125;font-weight:820;font-size:clamp(40px,4vw,64px);line-height:.9}
+.steps h3{font-size:19px;font-weight:700;font-variation-settings:"wdth" 110;line-height:1.2}
+.steps p{color:var(--soft);font-size:.95em}
+
+.panel{background:var(--fg);color:var(--bg);border-radius:clamp(20px,2.4vw,36px);padding:clamp(28px,4vw,64px)}
+.panel .muted,.panel p{color:color-mix(in oklab,var(--bg) 82%,var(--fg))}
+.panel ::selection{background:var(--bg);color:var(--fg)}
+.paper{background:var(--paper,#F4EDE1);border-radius:clamp(20px,2.4vw,36px);padding:clamp(20px,3vw,44px)}
+
+.figure{border-radius:clamp(16px,2vw,28px);overflow:hidden}
+.figure img{width:100%;height:100%;object-fit:cover}
+.cap{margin-top:12px;font-size:13px;color:var(--soft);max-width:48ch}
+.bleed{width:100%;height:min(92vh,900px);overflow:hidden;position:relative}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.bleed .cap{position:absolute;left:var(--pad);bottom:24px;color:#fff;text-shadow:0 1px 12px rgb(0 0 0 / .5);margin:0}
+
+/* horizontal sketch strip (native scroll) */
+.strip{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 24px;scrollbar-width:thin}
+.strip>*{flex:0 0 auto;scroll-snap-align:start}
+.strip .paper{width:min(78vw,520px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.strip .paper img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.strip .paper p{color:#3b302a;font-size:15px}
+
+.quote{font-variation-settings:"wdth" 112;font-weight:500;font-size:clamp(26px,3.2vw,48px);line-height:1.12;letter-spacing:-.015em;max-width:24ch;text-wrap:balance}
+.quote cite{display:block;margin-top:18px;font-style:normal;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,24px)}
+.swatch{display:flex;flex-direction:column;gap:10px}
+.swatch i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 18px 30px -16px rgb(0 0 0 / .45)}
+.swatch b{font-weight:700;font-size:15px;line-height:1.2;font-variation-settings:"wdth" 110}
+.swatch span{font-size:13px;color:var(--soft)}
+@media (max-width:700px){.swatches{grid-template-columns:repeat(2,1fr)}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--fg);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+
+/* ---------- next project ---------- */
+.next{display:block;text-decoration:none;padding:clamp(80px,10vw,150px) 0 clamp(40px,5vw,60px);text-align:center}
+.next .small{color:var(--soft);margin-bottom:14px}
+.next .display{transition:letter-spacing .7s var(--ease)}
+.next:hover .display{letter-spacing:.01em}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:28px var(--pad) 32px;font-size:13px;color:var(--soft);border-top:2px dotted color-mix(in oklab,var(--fg) 50%,transparent)}
+.foot a{color:var(--fg)}
+
+/* reveal (only one load moment uses heavy motion) */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .pill,.next .display{transition:none}
+}
+@media (max-width:700px){
+  .tumble__obj{width:var(--objw-m,80vw)}
+  .beat{min-height:100svh;align-items:flex-end;padding-bottom:12vh}
+  .beat--hero{align-items:stretch}
+  .hero__bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* load moment */
+.split-letters .w{display:inline-block;white-space:nowrap;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
+.split-letters .ch{display:inline-block;transform:translateY(108%);transition:transform 1.15s var(--ease) calc(var(--i)*48ms + 120ms)}
+.loaded .split-letters .ch{transform:none}
+.tumble__stage{animation:settle 1.6s var(--ease) .25s both}
+@keyframes settle{from{opacity:0;transform:scale(.86) rotate(-6deg)}to{opacity:1;transform:none}}
+.hero__bottom,.hero__sub,.hero__kicker{animation:rise 1s var(--ease) .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.split-letters .ch{transform:none;transition:none}.tumble__stage,.hero__bottom,.hero__sub,.hero__kicker{animation:none}}
+
+/* photo stage variant: full-bleed image that the scroll zooms through */
+.tumble__obj.is-photo{width:100vw;height:100vh;height:100svh}
+.tumble__obj.is-photo img{width:100%;height:100%;object-fit:cover;filter:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.tumble--photo .beat .lede{color:var(--fg)}
+.tumble--photo .tumble__stage{z-index:0}
+.tumble--photo .beat h2{text-shadow:0 2px 40px rgb(0 0 0 / .45)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tumble--under .tumble__stage{z-index:0}
+@media (max-width:700px){
+  .tumble__stage{z-index:0}
+  .tumble__obj.is-photo img{object-fit:contain;-webkit-mask-image:none;mask-image:none}
+  .beat .lede{text-shadow:0 1px 6px var(--bg)}
+}
+
+</style>
+<style>
+body{--bg:#E4531F;--fg:#FFE8C9;--ink:#24130A;--paper:#FFF3E2}
+.tumble__obj{--objw:min(56vw,700px)}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,2vw,28px)}
+.duo .panel{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:100%}
+.duo .panel img{margin:auto;max-height:420px;width:auto}
+.renders{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
+.renders figure{background:var(--paper);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.renders img{aspect-ratio:1;object-fit:cover;width:100%}
+.renders figcaption{padding:14px 18px;color:#5b3a26;font-size:14px;font-weight:600}
+.parts{list-style:none;counter-reset:p;display:grid;gap:0}
+.parts li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:2px dotted color-mix(in oklab,var(--fg) 50%,transparent);font-weight:600;font-variation-settings:"wdth" 108}
+.parts li::before{content:counter(p);font-variation-settings:"wdth" 125;font-weight:820}
+@media (max-width:860px){.duo,.renders{grid-template-columns:1fr}}
+</style></head>
+<body class="">
+<main>
+
+<section class="tumble" data-tumble>
+  <div class="tumble__stage" aria-hidden="true">
+    <div class="tumble__obj">
+      <img class="is-on" src="images/anchor-hero.webp" alt="" width="988" height="597">
+      <img src="images/anchor-a.webp" alt="" width="622" height="618" style="width:74%;left:13%">
+      <img src="images/anchor-exploded.webp" alt="" width="575" height="604" style="width:66%;left:17%;filter:none">
+    </div>
+  </div>
+  <div class="tumble__beats">
+    <div class="beat beat--hero">
+      <div class="hero__top">
+        <p class="hero__kicker">Accessibility project</p>
+        <hr class="rule">
+        <h1 class="display d-xxl hero__title split-letters">Anchor</h1>
+        <hr class="rule hero__line">
+        <p class="display d-m hero__sub">Universal seal opener</p>
+      </div>
+      <div class="hero__bottom">
+        <p class="meta">Designed for people with muscular dystrophy, who lose grip strength long before they lose the wish to do things themselves.</p>
+        <a class="pill pill--big" href="#mechanism">See how it works</a>
+      </div>
+    </div>
+    <div class="beat"><div class="beat__copy">
+      <h2 class="display d-xl">Less grip.<br>More turn.</h2>
+      <p class="lede">A standard cap asks for a hard squeeze and a twist of the wrist. For weak hands, that is where the pain and fatigue start.</p>
+    </div></div>
+    <div class="beat beat--right"><div class="beat__copy">
+      <h2 class="display d-xl">Leverage<br>does the work.</h2>
+      <p class="lede">Two broad handles spread the load across both palms, so the effort leaves the fingertips.</p>
+    </div></div>
+    <div class="beat"><div class="beat__copy">
+      <h2 class="display d-xl">Gears<br>multiply it.</h2>
+      <p class="lede">Inside, a spur gear train turns a small input into a much larger turning force at the cap.</p>
+    </div></div>
+    <div class="beat beat--center"><div class="beat__copy">
+      <h2 class="display d-l">Opens jars,<br>bottles and seals</h2>
+      <p class="lede">One lightweight tool for the containers of a normal day.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-l">Why caps<br>are hard</h2>
+    <p>The problem is mechanical, so the answer is mechanical too: lower the force the hand must make, and give it more surface to push against.</p>
+  </div>
+  <div class="grid2 grid2--top">
+    <div class="reveal">
+      <h3 class="display d-s" style="margin-bottom:18px">The problem</h3>
+      <ul class="facts">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V5.5a1.5 1.5 0 0 1 3 0V13M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L4.2 15a1.6 1.6 0 0 1 2.6-1.8L8 15"/></svg></span><div><h3>High grip force</h3><p>Standard caps need a strong squeeze before they will move at all.</p></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 5-3 6-6l2-5M12 9l3-5M14 10l5-3M10 14h8"/><path d="M15.5 13.5a3.5 3.5 0 0 1 3.5 3.5" stroke-dasharray="2 2"/></svg></span><div><h3>Wrist rotation</h3><p>Twisting the wrist again and again brings on fatigue and pain.</p></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3 class="display d-s" style="margin-bottom:18px">The opportunity</h3>
+      <ul class="facts">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17h18M7 17l10-8"/><path d="M12 17l-2.5 4h5z"/><circle cx="18" cy="8" r="2"/></svg></span><div><h3>Reduce torque by leverage</h3><p>Let the tool supply the turning force mechanically.</p></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/><rect x="9" y="5" width="6" height="14" rx="3"/></svg></span><div><h3>Spread the force</h3><p>Distribute pressure across a larger contact surface.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="panel reveal">
+    <p class="quote" style="color:var(--bg)">A lightweight, low-effort assistive tool that lets people open containers with minimal strain.</p>
+    <p style="margin-top:20px">The concept, in one line. Every decision after this was measured against it.</p>
+  </div>
+</div></section>
+
+<section id="mechanism" class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-l">Mechanical<br>overview</h2>
+    <p>Press the power button and the spur gears amplify the torque. A small input from the user becomes a larger rotational force at the cap, so seals open with less wrist force and better stability.</p>
+  </div>
+  <div class="duo">
+    <figure class="figure reveal"><img src="images/anchor-dark.webp" alt="Anchor rendered on a dark studio background, white housing and black handles" loading="lazy" width="1536" height="1024"></figure>
+    <div class="panel reveal">
+      <h3 class="display d-s" style="color:var(--bg)">The body</h3>
+      <p>Two large ergonomic handles, the spur gear system, a base stabilisation clamp and slip-resistant pads.</p>
+      <img src="images/anchor-housing.webp" alt="Anchor housing with both handles attached, CAD view" loading="lazy" width="480" height="316">
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap grid2">
+  <figure class="reveal"><img src="images/anchor-exploded.webp" alt="Exploded view of Anchor showing housing, gears, handles and base plate" loading="lazy" width="575" height="604" style="max-height:640px;margin:auto"></figure>
+  <div class="reveal">
+    <h2 class="display d-l" style="margin-bottom:28px">Exploded<br>view</h2>
+    <ol class="parts">
+      <li>Housing</li>
+      <li>Ergonomic handle grips</li>
+      <li>Main gear for gripper spinning</li>
+      <li>Small gears with seal grips</li>
+      <li>Base plate for gear support</li>
+    </ol>
+    <div style="display:flex;gap:20px;align-items:center;margin-top:28px">
+      <img src="images/anchor-gears.webp" alt="Gear set CAD model" loading="lazy" width="256" height="369" style="width:120px">
+      <p class="muted">The gear set: one main gear drives the small gripping gears that close around the seal.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec--tight">
+  <div class="wrap"><h2 class="display d-m reveal" style="margin-bottom:28px">From sketch to grip</h2></div>
+  <div class="strip">
+    <div class="paper"><img src="images/anchor-sketch.webp" alt="Early concept sketches of the opener" loading="lazy"><p>Early forms: where the hands go, and where the gears sit.</p></div>
+    <div class="paper"><img src="images/anchor-use1.webp" alt="Line drawing of hands gripping the opener on a jar" loading="lazy"><p>Both palms on the handles, the jar held steady below.</p></div>
+    <div class="paper"><img src="images/anchor-use2.webp" alt="Line drawing of the opener being used on a bottle" loading="lazy"><p>The same grip on a bottle cap.</p></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal"><h2 class="display d-l">Product<br>renders</h2><p>The grippers fold in for small caps and swing out for wide lids.</p></div>
+  <div class="renders">
+    <figure class="reveal"><img src="images/anchor-c.webp" alt="Close-up of the gripper with gears closed" loading="lazy"><figcaption>Gears closed</figcaption></figure>
+    <figure class="reveal"><img src="images/anchor-a.webp" alt="Anchor seen from above, power button on top" loading="lazy" style="object-fit:contain;padding:18px"><figcaption>Main product</figcaption></figure>
+    <figure class="reveal"><img src="images/anchor-b.webp" alt="Close-up of the gripper with gears open" loading="lazy"><figcaption>Gears open</figcaption></figure>
+  </div>
+</div></section>
+
+<div class="wrap"><a class="next" href="../terragrip/index.html"><p class="small">Next project</p><span class="display d-xl">TerraGrip</span></a></div>
+</main>
+<footer class="foot"><span>© 2026 Aryan Pillai, Industrial Design, ISDI Atlas SkillTech University, Mumbai</span><span><a href="mailto:arynndzns@gmail.com">arynndzns@gmail.com</a></span></footer>
+<script>window.POSES=[
+ {x:0,y:.17,r:-6,s:.86,img:0},
+ {x:.2,y:0,r:14,s:.92,img:0},
+ {x:-.2,y:.02,r:-10,s:.86,img:1},
+ {x:.18,y:.02,r:4,s:.95,img:2},
+ {x:0,y:.24,r:-4,s:.56,img:0}
+];</script>
+<script>
+/* Dependency-free scroll engine for the showcase pages.
+   window.POSES = [{x,y,r,s,img,o}] — one pose per beat of the [data-tumble] section.
+   x/y are fractions of viewport width/height, r degrees, s scale, img = visible image index. */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  const ease = t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const mobile = ()=>innerWidth<700;
+
+  // Split hero title into letters for the one load moment.
+  document.querySelectorAll('.split-letters').forEach(el=>{
+    const text = el.textContent.trim(); let n = 0;
+    el.setAttribute('aria-label', text);
+    el.innerHTML = text.split(/\s+/).map(w=>'<span aria-hidden="true" class="w">'+[...w].map(c=>'<span class="ch" style="--i:'+(n++)+'">'+c+'</span>').join('')+'</span>').join(' ');
+  });
+  requestAnimationFrame(()=>document.documentElement.classList.add('loaded'));
+
+  // Quiet reveals for supporting blocks.
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+  const jobs = [];
+  // progress of an element as it scrolls: 0 when its top hits `start`, 1 when its bottom hits `end`
+  const prog = (el,mode)=>{
+    const r = el.getBoundingClientRect(), vh = innerHeight;
+    if(mode==='pin') return clamp(-r.top/(r.height-vh||1));
+    if(mode==='through') return clamp((vh-r.top)/(r.height+vh));
+    return clamp((vh*.85-r.top)/(vh*.7));
+  };
+
+  // Tumble
+  const tumble = document.querySelector('[data-tumble]');
+  const poses = window.POSES;
+  if(tumble && poses && poses.length){
+    const obj = tumble.querySelector('.tumble__obj');
+    const imgs = [...obj.querySelectorAll('img')];
+    const xs = [...tumble.querySelectorAll('[data-scrub-x]')];
+    const offs = [...tumble.querySelectorAll('[data-scrub-offset]')];
+    const fades = [...tumble.querySelectorAll('[data-scrub-fade]')];
+    const n = poses.length-1;
+    let cur = 0;
+    jobs.push(()=>{
+      const target = reduce ? 0 : prog(tumble,'pin')*n;
+      cur = Math.abs(target-cur)<.0005 ? target : lerp(cur,target,.14);
+      const i = Math.min(n-1,Math.floor(cur)), f = n? ease(clamp(cur-i)) : 0;
+      const a = poses[i], b = poses[Math.min(n,i+1)], photo = obj.classList.contains("is-photo");
+      const k = mobile() ? (photo ? 1 : .42) : 1, ky = mobile() ? (photo ? (innerWidth/1.5)/innerHeight : .55) : 1;
+      const x = lerp(a.x||0,b.x||0,f)*innerWidth*k, y = lerp(a.y||0,b.y||0,f)*innerHeight*ky;
+      const r = lerp(a.r||0,b.r||0,f), s = lerp(a.s||1,b.s||1,f);
+      obj.style.transform = `translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${s})`;
+      if(imgs.length>1){
+        const ia = a.img||0, ib = b.img||0, t = clamp((cur-i-.3)/.35);
+        imgs.forEach((im,j)=>{im.style.opacity = ia===ib ? (j===ia?1:0) : (j===ia?1-t:j===ib?t:0)});
+      }
+      xs.forEach(el=>{const [s0,s1]=(el.dataset.scrubAt||'0,'+n).split(',').map(Number);
+        el.setAttribute('transform',`translate(${ease(clamp((cur-s0)/(s1-s0)))*+el.dataset.scrubX} 0)`)});
+      offs.forEach(el=>{const [o0,o1]=el.dataset.scrubOffset.split(',').map(parseFloat);
+        el.setAttribute('startOffset',lerp(o0,o1,cur/n)+'%')});
+      fades.forEach(el=>{const [s0,s1]=el.dataset.scrubFade.split(',').map(Number);el.style.opacity=1-clamp((cur-s0)/(s1-s0))});
+      document.querySelectorAll('[data-scrub-label]').forEach(el=>{const [a0,b0,th]=el.dataset.scrubLabel.split('|');el.textContent=cur>=+th?b0:a0});
+    });
+  }
+
+  // Colour shift between two worlds (watch page). data-shift='{"--bg":["#a","#b"],...}'
+  const hex = h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const mix = (a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],t)).toString(16).padStart(2,'0')).join('');
+  document.querySelectorAll('[data-shift]').forEach(sec=>{
+    const map = JSON.parse(sec.dataset.shift);
+    jobs.push(()=>{const t = reduce ? (sec.getBoundingClientRect().top<innerHeight*.5?1:0) : ease(prog(sec,'enter'));
+      for(const k in map) document.body.style.setProperty(k,mix(map[k][0],map[k][1],t))});
+  });
+
+  // Window reveal: an image opening from an inset to full bleed while pinned.
+  document.querySelectorAll('[data-window]').forEach(el=>{
+    const img = el.querySelector('img');
+    jobs.push(()=>{const t = reduce?1:ease(prog(el,'pin'));
+      const v = lerp(16,0,t), h = lerp(26,0,t), rad = lerp(28,0,t);
+      img.style.clipPath = `inset(${v}% ${h}% ${v}% ${h}% round ${rad}px)`;
+      img.style.transform = `scale(${lerp(1.16,1,t)})`;});
+  });
+
+  // Gentle parallax.
+  if(!reduce) document.querySelectorAll('[data-drift]').forEach(el=>{
+    jobs.push(()=>{const t = prog(el.parentElement,'through'); el.style.transform=`translate3d(0,${lerp(-1,1,t)*+el.dataset.drift}%,0)`});
+  });
+
+  const tick = ()=>{jobs.forEach(j=>j()); requestAnimationFrame(tick)};
+  if(jobs.length) requestAnimationFrame(tick);
+})();
+
+</script>
+<script>
+/* inside the portfolio: menu links switch project in the parent page instead of loading the standalone showcase */
+(function(){ if (window.parent === window) return;
+  var map = {"anchor":"anchor","terragrip":"terragrip","edgeside":"edgeside","flowsofa":"flowsofa","pen-packaging":"packaging","shukti-tara":"watch"};
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="../"]'); if (!a) return;
+    var m = a.getAttribute("href").match(/^\.\.\/([\w-]+)\/index\.html/);
+    e.preventDefault();
+    window.parent.postMessage(m && map[m[1]] ? { showcase: map[m[1]] } : { showcase: "close" }, "*");
+  });
+})();
+</script><script src="../../cursor.js"></script>
+</body></html>

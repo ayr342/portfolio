@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryan Pillai: Product &amp; Industrial Designer</title>
+<meta name="description" content="Portfolio of Aryan Pillai, Product & Industrial Design student at ISDI – Atlas SkillTech University, Mumbai. Assistive tools, furniture and lifestyle products.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23161514'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='%23f3f1ec' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-pill">
+    <a href="#top" class="brand" aria-label="Aryan Pillai, back to top">
+      <span class="brand-mark">AP</span>
+      <span class="brand-name">Aryan Pillai</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#work">Shelves</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="assets/Aryan-Pillai-Resume.pdf" download>Résumé
+      <svg width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0Zm-101.66 5.66a8 8 0 0 0 11.32 0l40-40a8 8 0 0 0-11.32-11.32L136 124.69V32a8 8 0 0 0-16 0v92.69L93.66 98.34a8 8 0 0 0-11.32 11.32Z"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: two wall shelves -->
+  <section class="hero" id="work" aria-label="Bookshelves">
+    <div class="hero-copy" id="main">
+      <p class="caption-3 kicker"><span class="dot" aria-hidden="true"></span>Industrial and product design · Portfolio 2025–26</p>
+      <h1 class="heading-1 grad">Objects that make<br>everyday tasks lighter</h1>
+      <p class="body-3 hero-sub">I'm Aryan, an Industrial Design student at ISDI, Atlas SkillTech University in Mumbai. Every book on these shelves is a project. Pull one out to open it.</p>
+
+      <div class="hero-cta">
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+      <p class="caption-5 proof">Previously 3D Visualiser at Morgan Consultants and set designer for Gandhi The Musical.</p>
+    </div>
+
+    <div class="wall">
+      <div class="shelf-unit">
+        <p class="shelf-label caption-3"><span>Projects</span><span>06 books</span></p>
+        <div class="books" id="booksProjects"></div>
+        <div class="plank" aria-hidden="true"><span class="bracket l"></span><span class="bracket r"></span></div>
+      </div>
+      <div class="shelf-unit">
+        <p class="shelf-label caption-3"><span>Miscellaneous</span><span>04 books</span></p>
+        <div class="books" id="booksMisc"><div class="stack" id="stackMisc"></div></div>
+        <div class="plank" aria-hidden="true"><span class="bracket l"></span><span class="bracket r"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGLINE REVEAL -->
+  <section class="tagline" aria-label="Approach">
+    <p class="caption-3 tag-label">Approach</p>
+    <p class="tag-text" id="tagText">I start with the hand that holds the thing. A weak grip, a sore wrist, a room too small for one more table. Then I sketch, model and render until the object does the hard part for you.</p>
+  </section>
+
+  <!-- INDEX -->
+  <section class="section intro">
+    <div class="index-top">
+      <p class="caption-3">All projects</p>
+      <a href="assets/Aryan-Pillai-Resume.pdf" class="link-arrow" download>Download résumé</a>
+    </div>
+    <div class="index" id="index">
+      <div class="index-head lbl"><span>No.</span><span>Project</span><span>Focus</span><span>Category</span></div>
+      <!-- rows from app.js -->
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-sec" id="process" aria-labelledby="processHeading">
+    <div class="process-head">
+      <div>
+        <p class="caption-3 kicker"><span class="dot" aria-hidden="true"></span>Process</p>
+        <h2 class="heading-2" id="processHeading">From a Problem<br>to a Finished Product</h2>
+      </div>
+      <p class="body-3 process-note">Every project moves through the same five steps, from watching someone struggle to rendering the object that helps them.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <!-- ABOUT: spec sheet -->
+  <section class="about-sec" id="about" aria-labelledby="aboutHeading">
+    <div class="about-grid">
+      <div class="about-left">
+        <figure class="about-pin">
+          <div class="about-photo-slot"><img src="assets/img/about-photo.jpg" alt="Aryan Pillai" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()"></div>
+          <figcaption class="caption-4"><span>Aryan Pillai</span><span>Mumbai</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="about-right">
+        <p class="caption-3 kicker"><span class="dot" aria-hidden="true"></span>About</p>
+        <h2 class="heading-2" id="aboutHeading">Hi, I'm Aryan.</h2>
+        <p class="body-3 about-lead">I'm an Industrial Design student who loves concept development and form exploration, especially in furniture, toys, consumer products and automobiles. I like objects that balance structural logic with functional intent: a gear train that spares a weak wrist, or a tabletop that only takes up space when you need it.</p>
+        <p class="body-3 about-lead">I bring ideas to life through sketching and 3D modelling in Blender and Fusion 360, then refine them until the details hold up.</p>
+
+        <div class="spec" aria-label="Spec sheet">
+          <div class="spec-head"><p class="caption-3">Spec sheet</p><p class="caption-5">Designer · AP 01</p></div>
+          <dl class="spec-list">
+            <div><dt class="caption-4">Role</dt><dd class="body-5">Industrial design student</dd></div>
+            <div><dt class="caption-4">Studying</dt><dd class="body-5">B.Des Product Design<span>ISDI, Atlas SkillTech University · 2023 to 2027</span></dd></div>
+            <div><dt class="caption-4">Before that</dt><dd class="body-5">Senior Secondary (XII)<span>RD and SH National College · 2021 to 2023</span></dd></div>
+            <div><dt class="caption-4">Based in</dt><dd class="body-5">Mumbai, Maharashtra</dd></div>
+            <div><dt class="caption-4">Software</dt><dd class="body-5">Blender, Fusion 360, KeyShot</dd></div>
+            <div><dt class="caption-4">Languages</dt><dd class="body-5">English, Hindi, Marathi</dd></div>
+          </dl>
+        </div>
+
+        <div class="skillset">
+          <div class="skill-tabs" role="tablist" aria-label="Skills" id="skillTabs">
+            <button role="tab" aria-selected="true" class="is-active" data-k="0">Hard skills</button>
+            <button role="tab" aria-selected="false" data-k="1">Soft skills</button>
+            <button role="tab" aria-selected="false" data-k="2">Interests</button>
+          </div>
+          <ul class="skill-chips" id="skillChips" role="tabpanel" aria-live="polite"></ul>
+        </div>
+
+        <div class="xp-list">
+          <p class="caption-3 xp-label">Experience</p>
+          <article class="xp-card">
+            <p class="caption-4 xp-when">May to Nov 2024</p>
+            <div>
+              <h3 class="title-2">3D Visualiser</h3>
+              <p class="body-6 xp-org">Morgan Consultants and Services</p>
+              <p class="body-6 xp-what">Built room spaces in Blender, produced 3D visualisations of floor layouts and ran research on site.</p>
+            </div>
+          </article>
+          <article class="xp-card">
+            <p class="caption-4 xp-when">May to Aug 2024</p>
+            <div>
+              <h3 class="title-2">Set Designer</h3>
+              <p class="body-6 xp-org">Gandhi The Musical</p>
+              <p class="body-6 xp-what">Designed the musical's sets, built its props and handled backstage prop fixes during the run.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT: postcard -->
+  <section class="contact-sec" id="contact" aria-labelledby="contactHeading">
+    <div class="contact-head">
+      <div>
+        <p class="caption-3 kicker"><span class="dot" aria-hidden="true"></span>Contact</p>
+        <h2 class="heading-2" id="contactHeading">Have a brief, a role<br>or a stubborn problem?</h2>
+      </div>
+      <p class="body-3 contact-note">I'm open to internships, freelance product work and collaborations. Write a note on the card, or reach me directly.</p>
+    </div>
+
+    <div class="postcard">
+      <form class="pc-note" id="noteForm" novalidate>
+        <fieldset class="pc-topics">
+          <legend class="caption-4">What's this about?</legend>
+          <label><input type="radio" name="topic" value="Internship" checked><span>Internship</span></label>
+          <label><input type="radio" name="topic" value="Freelance project"><span>Freelance project</span></label>
+          <label><input type="radio" name="topic" value="Collaboration"><span>Collaboration</span></label>
+          <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+        </fieldset>
+        <label class="pc-field">
+          <span class="caption-4">Your name</span>
+          <input class="body-3" type="text" name="name" id="noteName" autocomplete="name" required aria-describedby="noteErr">
+        </label>
+        <label class="pc-field">
+          <span class="caption-4">Your note</span>
+          <textarea class="body-3" name="msg" id="noteMsg" rows="4" required aria-describedby="noteErr"></textarea>
+        </label>
+        <p class="caption-5 pc-err" id="noteErr" role="alert"></p>
+        <div class="pc-send">
+          <button class="btn" type="submit">Send note
+            <svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M227.32 28.68a16 16 0 0 0-15.66-4.08h-.15L19.57 82.84a16 16 0 0 0-2.49 29.8L102 154l41.3 84.87a15.86 15.86 0 0 0 14.44 9.13q.69 0 1.38-.06a15.88 15.88 0 0 0 14-11.51l58.2-191.94v-.15a16 16 0 0 0-4-15.66ZM157.83 232l-.05.14-40.06-82.3 48-48a8 8 0 0 0-11.31-11.31l-48 48-82.33-40.06h.13L216 40Z"/></svg>
+          </button>
+          <p class="caption-5 pc-hint">Opens your email app with this note filled in.</p>
+        </div>
+      </form>
+
+      <div class="pc-address">
+        <div class="pc-top">
+          <div class="pc-postmark caption-3" aria-hidden="true"><span>Mumbai</span><span id="pmYear">2026</span></div>
+          <div class="pc-stamp" aria-hidden="true"><span>AP</span><small>Design</small></div>
+        </div>
+        <p class="caption-4 pc-to">To</p>
+        <p class="pc-name">Aryan Pillai</p>
+        <ul class="pc-lines">
+          <li>
+            <button class="pc-line" id="copyEmail" data-email="arynndzns@gmail.com" type="button">
+              <span class="caption-4">Email</span><span class="body-5">arynndzns@gmail.com</span><span class="caption-4 pc-act" id="emailHint">Copy</span>
+            </button>
+          </li>
+          <li>
+            <a class="pc-line" href="tel:+918928499283"><span class="caption-4">Phone</span><span class="body-5">+91 89284 99283</span><span class="caption-4 pc-act">Call</span></a>
+          </li>
+          <li>
+            <a class="pc-line" href="assets/Aryan-Pillai-Resume.pdf" download><span class="caption-4">Résumé</span><span class="body-5">One page PDF</span><span class="caption-4 pc-act">Download</span></a>
+          </li>
+          <li>
+            <div class="pc-line"><span class="caption-4">Based in</span><span class="body-5">Mumbai, Maharashtra</span><span class="caption-4 pc-act" id="clock">IST</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer caption-4">
+  <span>© <span id="year"></span> Aryan Pillai · Industrial and product design</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<!-- Case study sheet -->
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+  <div class="case-bar">
+    <button class="case-close lbl" id="caseClose">← Close</button>
+    <span class="lbl case-crumb" id="caseCrumb"></span>
+    <div class="case-progress"><span id="caseProg"></span></div>
+  </div>
+  <article class="case-body" id="caseBody"></article>
+  <!-- floating glass bar for the product showcases -->
+  <nav class="glass" id="glassBar" aria-label="Project navigation">
+    <span class="glass-thumb" id="glassThumb" aria-hidden="true"></span>
+    <button class="glass-item" data-g="home">Home</button>
+    <button class="glass-item" data-g="contact">Contact</button>
+    <a class="glass-item" data-g="resume" href="assets/Aryan-Pillai-Resume.pdf" download>Résumé
+      <svg width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0Zm-101.66 5.66a8 8 0 0 0 11.32 0l40-40a8 8 0 0 0-11.32-11.32L136 124.69V32a8 8 0 0 0-16 0v92.69L93.66 98.34a8 8 0 0 0-11.32 11.32Z"/></svg></a>
+    <button class="glass-item glass-next" data-g="next" id="glassNext">Next book
+      <svg width="14" height="14" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m221.66 133.66-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32Z"/></svg></button>
+  </nav>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close image">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">
+    <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1L1 5l4 4M1 5h16" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap" class="lbl"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">
+    <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M13 1l4 4-4 4M17 5H1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="cursor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

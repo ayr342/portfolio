@@ -196,7 +196,7 @@ p { text-wrap: pretty; }
 .book.lying:hover, .book.lying:focus-visible { transform: translateX(-12px); }
 
 /* ---------- Pull out, turn and open ---------- */
-.fly { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.fly { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 .fly.is-waiting { pointer-events: auto; }
 .fly.is-waiting .fly-shade { cursor: pointer; }
 .fly.is-waiting .fly-book { cursor: pointer; }
@@ -779,3 +779,6 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 32px; curs
   .fb-page p.body-3 { font: 400 14px/20px var(--sans); }
   .fb-img { margin-top: 4px; }
 }
+.fly.is-tall .fb-page { padding: 8% 8%; }
+.fly.is-tall .fb-page h3 { font: 600 30px/36px var(--sans); }
+.fly.is-tall .fb-duo { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; }

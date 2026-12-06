@@ -414,11 +414,19 @@
     slide.onfinish = () => {
       const r = el.getBoundingClientRect();
       const vw = innerWidth, vh = innerHeight;
-      const H = Math.min(vh * 0.66, 560, (vw * 0.9) / 1.44), W = H * 0.72;
+      // portrait phones: the cover flips up like a top bound notebook, so the page can use the full width
+      const tall = vh > vw && vw < 820;
+      let H, W, fx, fy;
+      if (tall) {
+        W = Math.min(vw * 0.88, 460); H = Math.min(vh * 0.56, W * 1.45);
+        fx = (vw - W) / 2; fy = vh * 0.97 - H;      // page sits low; the opened cover runs up past the top edge
+      } else {
+        H = Math.min(vh * 0.66, 560, (vw * 0.9) / 1.44); W = H * 0.72;
+        fx = vw / 2; fy = vh / 2 - H / 2;           // spine on the centre line, cover opens to the left
+      }
       const k0 = len / H, T = thick / k0;
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const rz = lying ? 90 : 0;
-      const fx = vw / 2, fy = vh / 2 - H / 2;   // spine on the centre line, cover opens to the left
 
       const fly = document.createElement("div");
       fly.className = "fly";
@@ -453,9 +461,11 @@
       ], { duration: TURN, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
       const dim = shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: TURN, easing: EASE, fill: "forwards" });
       // 3. open the cover
+      if (tall) { fly.classList.add("is-tall"); cover.style.transformOrigin = "50% 0"; }
+      const ax = tall ? "rotateX" : "rotateY", ang = tall ? 165 : -165;
       const open = cover.animate([
-        { transform: `translateZ(${T / 2}px) rotateY(0deg)` },
-        { transform: `translateZ(${T / 2}px) rotateY(-165deg)` },
+        { transform: `translateZ(${T / 2}px) ${ax}(0deg)` },
+        { transform: `translateZ(${T / 2}px) ${ax}(${ang}deg)` },
       ], { duration: OPEN, delay: TURN + 40, easing: "cubic-bezier(.55,0,.2,1)", fill: "forwards" });
 
       const finish = () => { fly.remove(); slide.cancel(); el.classList.remove("is-flying"); flying = false; flyWait = null; };

@@ -656,7 +656,7 @@
   const glass = $("#glassBar"), gThumb = $("#glassThumb"), gNext = $("#glassNext");
   let afterClose = null;   // run once the sheet has fully closed (e.g. scroll to Contact)
   const nextOnShelf = (i) => {
-    const same = P.map((q, k) => k).filter((k) => P[k].shelf === P[i].shelf);
+    const same = P.map((q, k) => k).filter((k) => P[k].shelf === P[i].shelf && SHOWCASE[P[k].id]);
     return same[(same.indexOf(i) + 1) % same.length];
   };
   const updateGlass = (i) => gNext.setAttribute("aria-label", `Next book: ${P[nextOnShelf(i)].title}`);
@@ -730,11 +730,8 @@
     const show = SHOWCASE[p.id];
     caseEl.classList.toggle("is-show", !!show);
     $("#caseClose").textContent = show ? "← Back to shelves" : "← Close";
-    updateGlass(i);
-    // pages without a showcase wear their own book's colours, as the showcases wear theirs
-    caseEl.classList.toggle("is-themed", !show);
-    if (!show) { caseEl.style.setProperty("--cbg", p.book.c); caseEl.style.setProperty("--cfg", p.book.ink); caseBody.style.setProperty("--accent", p.book.ink); }
     if (show) {
+      updateGlass(i);
       caseBody.innerHTML = `<h2 class="sr-only" id="caseTitle">${esc(p.title)}</h2>
         <iframe class="c-show" src="showcases/${show}/index.html" title="${esc(p.title)} showcase"></iframe>`;
       return;
@@ -837,7 +834,7 @@
     showCase(i, false);
     caseEl.hidden = false; document.body.classList.add("locked");
     // the glass bar materialises: it settles down into place and comes into focus
-    glass.animate(reduce
+    if (SHOWCASE[P[i].id]) glass.animate(reduce
       ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ opacity: 0, transform: "translateX(-50%) translateY(-12px) scale(.94)" }, { opacity: 1, transform: "translateX(-50%) translateY(0) scale(1)" }],
       { duration: reduce ? 200 : 600, delay: reduce || !rect ? 0 : 750, easing: EASE, fill: "backwards" });

@@ -15,7 +15,7 @@ html.cx-on, html.cx-on * { cursor: none !important; }
   transition: opacity .3s cubic-bezier(.22,1,.36,1), background-color .3s cubic-bezier(.22,1,.36,1); }
 .cx-ring.is-fill { background: #fff; }
 .cx-tag { width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 9999px; display: grid; place-items: center;
-  background: var(--cx-accent, #d9531e); color: #fff; font: 700 12px/16px Archivo, system-ui, sans-serif; font-variation-settings: "wdth" 112; text-transform: uppercase; letter-spacing: .02em;
+  background: var(--cx-accent, #d9531e); color: #fff; font: 600 12px/16px Manrope, system-ui, sans-serif; letter-spacing: .02em;
   box-shadow: 0 12px 32px -12px rgba(0,0,0,.45); }
 .cx-gone { opacity: 0 !important; }`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);

@@ -434,7 +434,7 @@ p { text-wrap: pretty; }
 @media (max-width: 767px) {
   .about-sec { padding: 64px 16px; }
   .about-right .heading-2 { font: 600 36px/40px var(--sans); letter-spacing: -.025em; }
-  .about-left { max-width: 320px; margin: 0 auto; }
+  .about-left { width: 100%; max-width: 320px; margin: 0 auto; } /* centred grid items shrink to content, so pin the width */
   .spec-list > div, .xp-card { grid-template-columns: 1fr; gap: 4px; }
   .skill-tabs { display: flex; }
   .skill-tabs button { flex: 1; padding: 8px; }

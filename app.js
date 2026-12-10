@@ -980,7 +980,7 @@
       el.animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 1000, easing: EASE, delay: 300 + i * 160, fill: "backwards" }));
   }
 
-  /* magnetic buttons and a reading lamp over the shelves (mouse only) */
+  /* magnetic buttons (mouse only) */
   if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     $$(".magnet").forEach((m) => {
       m.addEventListener("pointermove", (e) => {
@@ -989,15 +989,6 @@
       });
       m.addEventListener("pointerleave", () => { m.style.transform = ""; });
     });
-    const wall = $(".wall");
-    if (wall) {
-      wall.addEventListener("pointermove", (e) => {
-        const r = wall.getBoundingClientRect();
-        wall.style.setProperty("--lx", `${e.clientX - r.left}px`); wall.style.setProperty("--ly", `${e.clientY - r.top}px`);
-        wall.classList.add("is-lit");
-      });
-      wall.addEventListener("pointerleave", () => wall.classList.remove("is-lit"));
-    }
   }
 
   /* hero entrance */

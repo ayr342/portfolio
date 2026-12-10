@@ -842,12 +842,7 @@ body { font-family: var(--sans); }
 .nav-links a:hover::after { transform: scaleX(1); }
 .nav-links a.is-current::after { display: none; }
 
-/* shelves: richer oak, and a soft lamp that follows the pointer */
-.wall { position: relative; isolation: isolate; }
-.wall::before { content: ""; position: absolute; inset: -80px 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(260px circle at var(--lx, 50%) calc(var(--ly, 50%) + 80px), rgba(255, 246, 222, .85), rgba(255, 246, 222, 0) 70%);
-  transition: opacity .6s var(--ease); }
-.wall.is-lit::before { opacity: 1; }
+/* shelves: richer oak */
 .plank { background: #c39d6e; box-shadow: inset 0 2px 0 #ddbb8c, inset 0 -2px 0 #a9824f, 0 30px 36px -22px rgba(48, 32, 14, .6); }
 .plank::before { background: #dcc092; }
 .bk-title { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
@@ -866,10 +861,17 @@ body { font-family: var(--sans); }
   .hero .kicker::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wall::before { display: none; }
   .btn-go:hover .btn-ic { transform: none; }
 }
 
-/* sketch layer (bg.js) sits behind everything; body is see-through so it shows */
+/* studio light (bg.js): a lamp layer behind everything, so body is see-through.
+   --lx/--ly place the light; --shx/--shy push shadows away from it */
 body { background: transparent; }
-.bg-sketch { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: .85; }
+.lamp { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle 560px at var(--lx, 72%) var(--ly, 28%), rgba(255, 249, 234, .9), rgba(255, 249, 234, 0) 70%),
+    radial-gradient(circle 1400px at var(--lx, 72%) var(--ly, 28%), rgba(60, 44, 20, 0) 35%, rgba(60, 44, 20, .13) 100%); }
+.book { filter: drop-shadow(var(--shx, 5px) var(--shy, 7px) 7px rgba(48, 32, 14, .3)); }
+.hero .heading-1, main .heading-2 { text-shadow: var(--tsx, 3px) var(--tsy, 5px) 16px rgba(48, 32, 14, .16); }
+.wd { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; }

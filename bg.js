@@ -46,9 +46,17 @@
   const RW = 18;
   function drawRuler(x, y, amp) {
     g.clearRect(0, 0, W, H);
-    // subtle dot grid that lines up with the ruler, one dot every 50px
-    g.fillStyle = "rgba(21,19,15,.3)";
-    for (let i = 50; i < W; i += 50) for (let j = 50; j < H; j += 50) g.fillRect(i - 0.75, j - 0.75, 1.6, 1.6);
+    // subtle dot grid that lines up with the ruler, one dot every 50px;
+    // dots near the cursor drift outward like under a lens, grow a little and tint cobalt
+    const R = 160;
+    for (let i = 50; i < W; i += 50) for (let j = 50; j < H; j += 50) {
+      const dx = i - x, dy = j - y, d = Math.hypot(dx, dy) || 1;
+      const k = amp * Math.max(0, 1 - d / R), k2 = k * k * (3 - 2 * k);   // smoothstep falloff
+      if (k2 < 0.01) { g.fillStyle = "rgba(21,19,15,.3)"; g.fillRect(i - 0.75, j - 0.75, 1.6, 1.6); continue; }
+      const px = i + dx / d * 14 * k2, py = j + dy / d * 14 * k2, r = 0.8 + 1.4 * k2;
+      g.fillStyle = `rgba(${Math.round(21 + 15 * k2)},${Math.round(19 + 45 * k2)},${Math.round(15 + 161 * k2)},${0.3 + 0.45 * k2})`;
+      g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fill();
+    }
     g.fillStyle = "rgba(236,231,222,.85)"; g.fillRect(0, 0, W, RW); g.fillRect(0, 0, RW, H);
     g.lineWidth = 1; g.strokeStyle = "rgba(21,19,15,.22)";
     g.beginPath();

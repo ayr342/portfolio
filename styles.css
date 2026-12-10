@@ -864,14 +864,11 @@ body { font-family: var(--sans); }
   .btn-go:hover .btn-ic { transform: none; }
 }
 
-/* studio light (bg.js): a lamp layer behind everything, so body is see-through.
-   --lx/--ly place the light; --shx/--shy push shadows away from it */
+/* workbench (bg.js): loose parts on a canvas behind everything, so body is see-through */
 body { background: transparent; }
-.lamp { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(circle 560px at var(--lx, 72%) var(--ly, 28%), rgba(255, 249, 234, .9), rgba(255, 249, 234, 0) 70%),
-    radial-gradient(circle 1400px at var(--lx, 72%) var(--ly, 28%), rgba(60, 44, 20, 0) 35%, rgba(60, 44, 20, .13) 100%); }
-.book { filter: drop-shadow(var(--shx, 5px) var(--shy, 7px) 7px rgba(48, 32, 14, .3)); }
-.hero .heading-1, main .heading-2 { text-shadow: var(--tsx, 3px) var(--tsy, 5px) 16px rgba(48, 32, 14, .16); }
+.bg-parts { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hl.is-settled .ln { overflow: visible; }   /* the entrance mask is done, let letters fly out of it */
+/* headline letters, split by bg.js so each one can be shoved, spun and sprung back */
 .wd { display: inline-block; white-space: nowrap; }
-.ch { display: inline-block; }
+.ch { display: inline-block; transition: color .25s var(--ease); }
+.ch.is-hot { color: var(--accent); }

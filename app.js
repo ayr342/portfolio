@@ -589,8 +589,8 @@
           <rect x="140" y="86" width="250" height="34" rx="3" fill="#d6b88f"/>
           <rect x="140" y="86" width="250" height="5" fill="#e6cda8"/>
           <rect x="156" y="120" width="12" height="116" fill="#3d2a1f"/><rect x="362" y="120" width="12" height="116" fill="#3d2a1f"/>
-          <text x="265" y="74" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52">OAK MAIN TOP</text>
-          <text id="esLabel" x="400" y="146" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52" opacity="0">WALNUT SLIDE</text>
+          <text x="265" y="74" text-anchor="middle" font-family="Geist" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52">OAK MAIN TOP</text>
+          <text id="esLabel" x="400" y="146" text-anchor="middle" font-family="Geist" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52" opacity="0">WALNUT SLIDE</text>
         </svg>
         <div><p class="lbl">Usable surface</p><div class="readout"><span id="esOut">+0%</span><small>illustrative</small></div>
           <p>The walnut top rides out on a tongue-and-groove rail, carrying its own pair of legs.</p>
@@ -970,8 +970,35 @@
   }
 
   /* hero copy entrance */
-  if (!reduce) $$(".hero-copy > *").forEach((el, i) =>
-    el.animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: EASE, delay: 80 + i * 70, fill: "backwards" }));
+  // headline lines rise out of their masks, the rest follows
+  if (!reduce) {
+    $$(".hero .hl .ln > span").forEach((el, i) =>
+      el.animate([{ transform: "translateY(105%)" }, { transform: "none" }], { duration: 1100, easing: EASE, delay: 100 + i * 110, fill: "backwards" }));
+    $$(".hero-copy > :not(h1)").forEach((el, i) =>
+      el.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 800, easing: EASE, delay: 420 + i * 80, fill: "backwards" }));
+    $$(".shelf-unit").forEach((el, i) =>
+      el.animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 1000, easing: EASE, delay: 300 + i * 160, fill: "backwards" }));
+  }
+
+  /* magnetic buttons and a reading lamp over the shelves (mouse only) */
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".magnet").forEach((m) => {
+      m.addEventListener("pointermove", (e) => {
+        const r = m.getBoundingClientRect();
+        m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      m.addEventListener("pointerleave", () => { m.style.transform = ""; });
+    });
+    const wall = $(".wall");
+    if (wall) {
+      wall.addEventListener("pointermove", (e) => {
+        const r = wall.getBoundingClientRect();
+        wall.style.setProperty("--lx", `${e.clientX - r.left}px`); wall.style.setProperty("--ly", `${e.clientY - r.top}px`);
+        wall.classList.add("is-lit");
+      });
+      wall.addEventListener("pointerleave", () => wall.classList.remove("is-lit"));
+    }
+  }
 
   /* hero entrance */
   if (!reduce) $$(".hero-head .rise").forEach((r, i) =>

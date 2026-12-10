@@ -1,20 +1,22 @@
-html, body { background: #eeeae3; }
+html, body { background: #ece7de; }
 
 /* ---------- Tokens ---------- */
 :root {
-  --paper: #eeeae3;
-  --sheet: #f5f2ec;
-  --paper-2: #e4dfd6;
-  --ink: #1c1a17;
-  --ink-2: #3a3732;
-  --muted: #5e5a52;
-  --line: rgba(28, 26, 23, .14);
-  --rule: rgba(28, 26, 23, .9);
-  --accent: #d4531c;
-  --dark: #161412;
+  --paper: #ece7de;
+  --sheet: #f4f0e8;
+  --paper-2: #e2dcd0;
+  --ink: #15130f;
+  --ink-2: #3b3730;
+  --muted: #6b655b;
+  --line: rgba(21, 19, 15, .13);
+  --rule: rgba(21, 19, 15, .85);
+  --accent: #2440b0;
+  --dark: #121110;
+  --cx-accent: #2440b0;
 
-  --serif: "Manrope", system-ui, sans-serif;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --pad: clamp(20px, 4vw, 56px);
   --max: 1360px;
@@ -782,3 +784,90 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 32px; curs
 .fly.is-tall .fb-page { padding: 8% 8%; }
 .fly.is-tall .fb-page h3 { font: 600 30px/36px var(--sans); }
 .fly.is-tall .fb-duo { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; }
+
+/* ==========================================================================
+   Landing refresh: editorial serif headlines, Geist text, mono labels,
+   one cobalt accent. Later in the file, so it wins over the rules above.
+   ========================================================================== */
+::selection { background: var(--accent); color: #f4f0e8; }
+body { font-family: var(--sans); font-feature-settings: "ss01", "cv11"; }
+
+/* labels: small mono caps */
+.lbl, .caption-3, .shelf-label, .kicker, .index-head, .step-name, .xp-when, .pc-topics legend, .spec-head .caption-3 {
+  font: 500 11px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.kicker { color: var(--muted); }
+.kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+
+/* display type */
+.heading-1, .hero .heading-1 { font: 400 clamp(52px, 6.4vw, 96px)/.92 var(--serif); letter-spacing: -.02em; }
+.heading-2, .process-head .heading-2, .about-right .heading-2, .contact-head .heading-2 { font: 400 clamp(40px, 5vw, 72px)/.95 var(--serif); letter-spacing: -.015em; }
+.heading-1 em, .heading-2 em { font-style: italic; color: var(--accent); }
+.tag-text { font: 400 clamp(34px, 4.6vw, 68px)/1.02 var(--serif); letter-spacing: -.015em; max-width: 1080px; }
+.tag-text .w { color: rgba(21, 19, 15, .2); }
+.row-title { font: 400 clamp(30px, 3.2vw, 48px)/1 var(--serif); letter-spacing: -.01em; }
+.step h3 { font: 400 clamp(30px, 2.8vw, 40px)/1 var(--serif); letter-spacing: -.01em; }
+.step-no { font: 500 13px/20px var(--mono); letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+.step:hover .step-no { color: var(--accent); }
+.pc-name, .watch-name { font: 400 40px/1 var(--serif); letter-spacing: -.01em; }
+.pc-stamp span { font: 400 34px/1 var(--serif); font-style: italic; }
+.fb-page h3, .fb-front h3, .fly.is-tall .fb-page h3 { font: 400 clamp(30px, 3.4vw, 44px)/1 var(--serif); letter-spacing: -.01em; }
+.c-sub, .c-quote, .variant-body h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.title-2 { font-weight: 500; letter-spacing: -.01em; }
+
+/* hero: masked headline lines */
+.hl .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hl .ln > span { display: inline-block; }
+.hero .heading-1 { margin: 0 0 24px; padding-bottom: 0; }
+.hero-sub { font-size: 17px; line-height: 27px; color: var(--ink-2); max-width: 460px; }
+.proof { font-size: 13px; line-height: 20px; }
+.brand-mark { font: italic 400 17px/1 var(--serif); letter-spacing: 0; }
+.brand { font-weight: 500; letter-spacing: -.01em; }
+
+/* buttons: ink pill, arrow in a disc that turns on hover */
+.btn { font-family: var(--sans); font-weight: 500; letter-spacing: -.005em; }
+.btn:hover { background: var(--accent); }
+.btn:active { transform: scale(.97); transition-duration: .1s; }
+.btn-go, .hero-cta .btn-go { min-height: 52px; padding: 6px 6px 6px 22px; gap: 14px; font: 500 15px/20px var(--sans);
+  transition: transform .6s var(--ease), background-color .35s var(--ease); }
+.btn-ic { width: 40px; height: 40px; border-radius: 9999px; display: grid; place-items: center; background: var(--paper); color: var(--ink);
+  transition: transform .5s var(--ease), color .35s var(--ease); }
+.btn-go:hover .btn-ic { transform: rotate(-45deg); color: var(--accent); }
+
+/* nav: underline that grows from the centre */
+.nav-links a { position: relative; font-weight: 500; }
+.nav-links a:hover { background: none; }
+.nav-links a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 1px; background: currentColor;
+  transform: scaleX(0); transition: transform .45s var(--ease); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.is-current::after { display: none; }
+
+/* shelves: richer oak, and a soft lamp that follows the pointer */
+.wall { position: relative; isolation: isolate; }
+.wall::before { content: ""; position: absolute; inset: -80px 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(260px circle at var(--lx, 50%) calc(var(--ly, 50%) + 80px), rgba(255, 246, 222, .85), rgba(255, 246, 222, 0) 70%);
+  transition: opacity .6s var(--ease); }
+.wall.is-lit::before { opacity: 1; }
+.plank { background: #c39d6e; box-shadow: inset 0 2px 0 #ddbb8c, inset 0 -2px 0 #a9824f, 0 30px 36px -22px rgba(48, 32, 14, .6); }
+.plank::before { background: #dcc092; }
+.bk-title { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
+.bk-no { font: 500 11px/16px var(--mono); letter-spacing: .04em; }
+
+/* index rows: ink sweep with a cobalt rule */
+.row::before { background: var(--ink); }
+.row:hover .row-title { font-style: italic; }
+.row-title { transition: letter-spacing .5s var(--ease); }
+
+@media (max-width: 767px) {
+  .heading-1, .hero .heading-1 { font-size: clamp(46px, 13vw, 60px); }
+  .tag-text { font-size: 34px; line-height: 38px; }
+  .nav-links a { font: 400 40px/44px var(--serif); letter-spacing: -.01em; }
+  .nav-links a::after { display: none; }
+  .hero-sub { font-size: 16px; line-height: 25px; }
+  .hero .kicker { font-size: 10px; letter-spacing: .04em; }
+  .hero .kicker::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall::before { display: none; }
+  .btn-go:hover .btn-ic { transform: none; }
+}

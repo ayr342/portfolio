@@ -47,12 +47,12 @@
   function drawRuler(x, y, amp) {
     g.clearRect(0, 0, W, H);
     // drafting grid that lines up with the ruler: dots every 50px, + marks every 100px, the + marks near the cursor tint cobalt
-    g.fillStyle = "rgba(21,19,15,.3)";
+    g.fillStyle = "rgba(21,19,15,.42)";
     for (let i = 50; i < W; i += 50) for (let j = 50; j < H; j += 50) if (i % 100 || j % 100) g.fillRect(i - 0.75, j - 0.75, 1.6, 1.6);
     g.lineWidth = 1;
     for (let i = 100; i < W; i += 100) for (let j = 100; j < H; j += 100) {
       const k = amp * Math.max(0, 1 - Math.hypot(i - x, j - y) / 180);
-      g.strokeStyle = k > 0.02 ? `rgba(36,64,176,${0.34 + 0.5 * k})` : "rgba(21,19,15,.34)";
+      g.strokeStyle = k > 0.02 ? `rgba(36,64,176,${0.48 + 0.45 * k})` : "rgba(21,19,15,.48)";
       const a = 4 + 2 * k;
       g.beginPath(); g.moveTo(i - a, j + 0.5); g.lineTo(i + a, j + 0.5); g.moveTo(i + 0.5, j - a); g.lineTo(i + 0.5, j + a); g.stroke();
     }
@@ -69,7 +69,7 @@
     for (let j = 100; j < H; j += 100) g.fillText(j, -j + 2, 2);
     g.restore();
     if (amp < 0.02) return;
-    g.strokeStyle = `rgba(36,64,176,${0.1 * amp})`;           // guides across the page
+    g.strokeStyle = `rgba(36,64,176,${0.22 * amp})`;           // guides across the page
     g.setLineDash([3, 5]); g.beginPath();
     g.moveTo(Math.round(x) + 0.5, RW); g.lineTo(Math.round(x) + 0.5, H);
     g.moveTo(RW, Math.round(y) + 0.5); g.lineTo(W, Math.round(y) + 0.5);
@@ -129,16 +129,16 @@
       const dx = c.x + c.ox - px, dy = c.y + c.oy - py, d = Math.hypot(dx, dy) || 1;
       const k = Math.max(0, 1 - d / 130), k2 = k * k;
       // a small nudge away, a slight tilt and swell, pulled home by a fairly firm spring
-      c.vx += (dx / d * 3.5 * k2 - c.ox * 0.12) * dt; c.vy += (dy / d * 3.5 * k2 - c.oy * 0.12) * dt;
-      c.vr += (c.spin * 18 * k2 - c.rot) * 0.14 * dt;
-      c.vs += (1 + k2 * 0.22 - c.s) * 0.18 * dt;
+      c.vx += (dx / d * 2 * k2 - c.ox * 0.12) * dt; c.vy += (dy / d * 2 * k2 - c.oy * 0.12) * dt;
+      c.vr += (c.spin * 9 * k2 - c.rot) * 0.14 * dt;
+      c.vs += (1 + k2 * 0.12 - c.s) * 0.18 * dt;
       c.vx *= Math.pow(0.72, dt); c.vy *= Math.pow(0.72, dt); c.vr *= Math.pow(0.7, dt); c.vs *= Math.pow(0.7, dt);
       c.ox += c.vx * dt; c.oy += c.vy * dt; c.rot += c.vr * dt; c.s += c.vs * dt;
       const still = Math.abs(c.ox) + Math.abs(c.oy) + Math.abs(c.rot) * 0.2 + Math.abs(c.s - 1) * 40 < 0.08 && Math.abs(c.vx) + Math.abs(c.vy) < 0.02 && k === 0;
       if (still) { if (!c.idle) { c.el.style.transform = ""; c.el.style.fontWeight = ""; c.idle = true; } continue; }
       c.idle = false; busy = true;
       c.el.style.transform = `translate(${c.ox.toFixed(1)}px,${c.oy.toFixed(1)}px) rotate(${c.rot.toFixed(1)}deg) scale(${c.s.toFixed(3)})`;
-      c.el.style.fontWeight = Math.round(500 + 150 * k);
+      c.el.style.fontWeight = Math.round(500 + 100 * k);
       const hot = k > 0.6;
       if (hot !== c.hot) { c.hot = hot; c.el.classList.toggle("is-hot", hot); }
     }

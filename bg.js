@@ -19,7 +19,7 @@
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
+    W = document.documentElement.clientWidth; H = document.documentElement.clientHeight;   // the page area, without the scrollbar, so canvas px match cursor px
     cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 

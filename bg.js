@@ -3,14 +3,16 @@
    rises under the paper and the stripes bend around it: spread over the top, bunched at the edge.
    The bump trails the cursor a little and sinks away when the cursor leaves the page.
    Headline letters near the cursor drift away a little, tilt, swell and spring back.
+   With ?bg=ruler in the address the background is CAD rulers instead (see drawRuler).
    Touch and reduced motion: plain paper, letters stay put. */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   /* ---------- the stripes ---------- */
   const GAP = 22, STEP = 8, SIG = 120, PUSH = 0.55;       // stripe spacing, sample step, bump radius, bulge strength
+  const RULER = new URLSearchParams(location.search).get("bg") === "ruler";
   const cv = document.createElement("canvas");
-  cv.className = "bg-zebra"; cv.setAttribute("aria-hidden", "true");
+  cv.className = "bg-fx"; cv.setAttribute("aria-hidden", "true");
   document.body.prepend(cv);
   const g = cv.getContext("2d");
   let W = 0, H = 0;
@@ -36,6 +38,38 @@
       }
     }
     g.stroke();
+  }
+
+  /* ---------- CAD rulers ----------
+     Rulers along the top and left edges with ticks every 10px. A cobalt marker rides each ruler with a live
+     readout, and faint guide lines cross the page at the cursor, like the guides in Figma or a CAD program. */
+  const RW = 18;
+  function drawRuler(x, y, amp) {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(236,231,222,.85)"; g.fillRect(0, 0, W, RW); g.fillRect(0, 0, RW, H);
+    g.lineWidth = 1; g.strokeStyle = "rgba(21,19,15,.22)";
+    g.beginPath();
+    g.moveTo(0, RW + 0.5); g.lineTo(W, RW + 0.5); g.moveTo(RW + 0.5, 0); g.lineTo(RW + 0.5, H);
+    for (let i = 0; i < W; i += 10) { const t = i % 100 ? (i % 50 ? 4 : 7) : 11; g.moveTo(i + 0.5, RW); g.lineTo(i + 0.5, RW - t); }
+    for (let j = 0; j < H; j += 10) { const t = j % 100 ? (j % 50 ? 4 : 7) : 11; g.moveTo(RW, j + 0.5); g.lineTo(RW - t, j + 0.5); }
+    g.stroke();
+    g.fillStyle = "rgba(21,19,15,.4)"; g.font = "500 8px 'Space Grotesk', sans-serif"; g.textBaseline = "top";
+    for (let i = 100; i < W; i += 100) g.fillText(i, i + 2, 2);
+    g.save(); g.rotate(-Math.PI / 2);
+    for (let j = 100; j < H; j += 100) g.fillText(j, -j + 2, 2);
+    g.restore();
+    if (amp < 0.02) return;
+    g.strokeStyle = `rgba(36,64,176,${0.1 * amp})`;           // guides across the page
+    g.setLineDash([3, 5]); g.beginPath();
+    g.moveTo(Math.round(x) + 0.5, RW); g.lineTo(Math.round(x) + 0.5, H);
+    g.moveTo(RW, Math.round(y) + 0.5); g.lineTo(W, Math.round(y) + 0.5);
+    g.stroke(); g.setLineDash([]);
+    g.fillStyle = `rgba(36,64,176,${0.9 * amp})`;             // markers on the rulers
+    g.beginPath(); g.moveTo(x, RW); g.lineTo(x - 4, RW - 6); g.lineTo(x + 4, RW - 6); g.fill();
+    g.beginPath(); g.moveTo(RW, y); g.lineTo(RW - 6, y - 4); g.lineTo(RW - 6, y + 4); g.fill();
+    g.font = "500 10px 'Space Grotesk', sans-serif"; g.textBaseline = "alphabetic";
+    g.fillText(Math.round(x), x + 7, RW - 5);
+    g.save(); g.translate(RW - 5, y - 7); g.rotate(-Math.PI / 2); g.fillText(Math.round(y), 0, 0); g.restore();
   }
 
   /* ---------- headline letters ---------- */
@@ -74,9 +108,10 @@
     let busy = false;
 
     // the bump follows the cursor on a soft lag and grows or sinks smoothly
-    bx += (mx - bx) * 0.1 * dt; by += (my - by) * 0.1 * dt; amp += (ampT - amp) * 0.06 * dt;
+    const lag = RULER ? 0.35 : 0.1;
+    bx += (mx - bx) * lag * dt; by += (my - by) * lag * dt; amp += (ampT - amp) * 0.06 * dt;
     if (Math.abs(mx - bx) > 0.3 || Math.abs(my - by) > 0.3 || Math.abs(ampT - amp) > 0.004) busy = true;
-    draw(bx, by, amp);
+    if (RULER) drawRuler(bx, by, amp); else draw(bx, by, amp);
 
     const px = mx + scrollX, py = my + scrollY;
     for (const c of chars) {
@@ -110,9 +145,9 @@
     kick();
   }, { passive: true });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) { ampT = 0; kick(); } });
-  addEventListener("resize", () => { size(); measure(); kick(); });
+  addEventListener("resize", () => { size(); measure(); if (RULER) drawRuler(bx, by, amp); kick(); });
 
-  size(); draw(0, 0, 0);
+  size(); if (RULER) drawRuler(0, 0, 0); else draw(0, 0, 0);
   // measure once the fonts and the hero entrance have settled
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => {
     document.querySelectorAll(".hl").forEach((el) => el.classList.add("is-settled")); measure();

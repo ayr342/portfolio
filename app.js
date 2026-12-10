@@ -37,7 +37,7 @@
     {
       id: "terragrip", no: "04", ord: 4, shelf: "projects", title: "TerraGrip", cat: "assistive", catLabel: "Ergonomics", book: { c: "#2b1d14", ink: "#d2e77e", h: 96, w: 50, mark: "04" },
       sub: "Ergonomic gardening trowel for elderly gardeners",
-      cover: "terragrip-cover", pos: "50% 50%", thumb: "terragrip-cover",
+      cover: "terragrip-hero", pos: "45% 55%", thumb: "terragrip-hero",
       box: { bg: "#2d4f31", fg: "#eef2e6", band: "#a9cf8c" }, accent: "#5f7a1f",
       meta: [["Focus", "Ergonomics"], ["Users", "Elderly gardeners"], ["Research", "3 interviews + observation"], ["Scope", "Research → Prototype → Render"]],
       blocks: [
@@ -60,7 +60,7 @@
     {
       id: "edgeside", no: "02", ord: 2, shelf: "projects", title: "EdgeSide", cat: "furniture", catLabel: "Form exploration", book: { c: "#c3301f", ink: "#f6dfb6", h: 100, w: 46, mark: "02" },
       sub: "Adaptive side table for small-space living",
-      cover: "edgeside-cover", pos: "50% 50%", thumb: "edgeside-cover",
+      cover: "edgeside-hero", pos: "68% 50%", thumb: "edgeside-hero",
       box: { bg: "#5e3d2a", fg: "#f4e9dc", band: "#d8b88d" }, accent: "#c3301f",
       meta: [["Focus", "Form exploration"], ["Type", "Furniture"], ["Mechanism", "Tongue-and-groove slide"], ["Materials", "Oak · Walnut"]],
       blocks: [

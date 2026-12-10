@@ -864,9 +864,9 @@ body { font-family: var(--sans); }
   .btn-go:hover .btn-ic { transform: none; }
 }
 
-/* modelling clay (bg.js): a low resolution relief canvas behind everything, scaled up so it stays soft; body is see-through */
+/* zebra stripes (bg.js): a canvas behind everything; body is see-through */
 body { background: transparent; }
-.bg-clay { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.bg-zebra { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hl.is-settled .ln { overflow: visible; }   /* the entrance mask is done, let letters fly out of it */
 /* headline letters, split by bg.js so each one can be shoved, spun and sprung back */
 .wd { display: inline-block; white-space: nowrap; }

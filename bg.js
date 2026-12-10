@@ -1,75 +1,41 @@
-/* Modelling clay. The page is a soft clay surface, the material industrial designers shape form in.
-   - moving the cursor presses a groove into it like a sculpting tool; the displaced clay rises into a ridge
-   - a click leaves a deep thumbprint, ridges and all
-   - the clay slowly smooths itself flat again
-   The surface is a low resolution height map, lit from the top left and scaled up, so it reads as soft relief.
+/* Zebra analysis. Car and product designers check that a surface flows smoothly by reflecting zebra
+   stripes on it in CAD. The page carries very faint vertical stripes; where the cursor sits, a smooth bump
+   rises under the paper and the stripes bend around it: spread over the top, bunched at the edge.
+   The bump trails the cursor a little and sinks away when the cursor leaves the page.
    Headline letters near the cursor drift away a little, tilt, swell and spring back.
    Touch and reduced motion: plain paper, letters stay put. */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  /* ---------- the clay ---------- */
-  const S = 4;                                             // one height cell per 4 css px
+  /* ---------- the stripes ---------- */
+  const GAP = 22, STEP = 8, SIG = 120, PUSH = 0.55;       // stripe spacing, sample step, bump radius, bulge strength
   const cv = document.createElement("canvas");
-  cv.className = "bg-clay"; cv.setAttribute("aria-hidden", "true");
+  cv.className = "bg-zebra"; cv.setAttribute("aria-hidden", "true");
   document.body.prepend(cv);
   const g = cv.getContext("2d");
-  let gw = 0, gh = 0, h = null, tmp = null, img = null;
+  let W = 0, H = 0;
 
   function size() {
-    gw = Math.ceil(innerWidth / S) + 2; gh = Math.ceil(innerHeight / S) + 2;
-    cv.width = gw; cv.height = gh;
-    h = new Float32Array(gw * gh); tmp = new Float32Array(gw * gh);
-    img = g.createImageData(gw, gh);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  // press a rounded tool in at (x, y) css px: carve down to a sphere, push the clay up around the edge
-  function press(x, y, r, depth, thumb) {
-    const cx = x / S, cy = y / S, R = r + 5;
-    for (let j = Math.max(1, Math.floor(cy - R)); j < Math.min(gh - 1, cy + R); j++) {
-      for (let i = Math.max(1, Math.floor(cx - R)); i < Math.min(gw - 1, cx + R); i++) {
-        const d = Math.hypot(i - cx, j - cy), k = j * gw + i;
-        if (d < r) {
-          let t = -depth * Math.sqrt(1 - (d / r) ** 2);
-          if (thumb) t += Math.sin(d * 1.6) * 0.7 * (1 - d / r);    // the whorls of a thumbprint
-          if (h[k] > t) h[k] = t;
-        } else if (d < R) {
-          h[k] = Math.min(depth * 0.6, h[k] + depth * 0.09 * (1 - (d - r) / 5));   // the ridge
-        }
+  // each stripe is a vertical line; near the bump every point is pushed sideways away from its centre
+  function draw(bx, by, amp) {
+    g.clearRect(0, 0, W, H);
+    g.lineWidth = 1; g.strokeStyle = "rgba(21,19,15,.075)";
+    g.beginPath();
+    for (let x = (W % GAP) / 2; x < W; x += GAP) {
+      const dx = x - bx, near = Math.abs(dx) < SIG * 3 && amp > 0.01;
+      g.moveTo(x, 0);
+      if (!near) { g.lineTo(x, H); continue; }            // far stripes stay straight, one segment
+      for (let y = STEP; y <= H + STEP; y += STEP) {
+        const dy = y - by, f = Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG));
+        g.lineTo(x + dx * PUSH * f * amp, y);
       }
     }
-  }
-
-  // smooth the surface a little each frame and let it settle back to flat; returns how much is still raised or dented
-  function relax() {
-    let peak = 0;
-    for (let j = 1; j < gh - 1; j++) {
-      for (let i = 1; i < gw - 1; i++) {
-        const k = j * gw + i, v = h[k];
-        const lap = h[k - 1] + h[k + 1] + h[k - gw] + h[k + gw] - 4 * v;
-        const nv = (v + lap * 0.08) * 0.993;
-        tmp[k] = nv; if (Math.abs(nv) > peak) peak = Math.abs(nv);
-      }
-    }
-    [h, tmp] = [tmp, h];
-    return peak;
-  }
-
-  // light from the top left: faces turned toward it go warm white, faces turned away and hollows go brown
-  function shade() {
-    const px = img.data; px.fill(0);
-    for (let j = 1; j < gh - 1; j++) {
-      for (let i = 1; i < gw - 1; i++) {
-        const k = j * gw + i, v = h[k];
-        const sx = h[k - 1] - h[k + 1], sy = h[k - gw] - h[k + gw];
-        const lit = (sx + sy) * 0.5, hollow = Math.max(0, -v) * 0.03;
-        if (Math.abs(lit) < 0.02 && hollow < 0.01) continue;
-        const o = k * 4;
-        if (lit > 0) { px[o] = 255; px[o + 1] = 251; px[o + 2] = 238; px[o + 3] = Math.min(200, lit * 120) * (1 - hollow); }
-        else { px[o] = 74; px[o + 1] = 54; px[o + 2] = 30; px[o + 3] = Math.min(150, -lit * 110 + hollow * 255); }
-      }
-    }
-    g.putImageData(img, 0, 0);
+    g.stroke();
   }
 
   /* ---------- headline letters ---------- */
@@ -102,16 +68,15 @@
   }
 
   /* ---------- one loop ---------- */
-  let mx = -1e4, my = -1e4, pmx = null, pmy = null, raf = 0, last = 0, life = 0;
+  let mx = -1e4, my = -1e4, bx = -1e4, by = -1e4, amp = 0, ampT = 0, raf = 0, last = 0;
   function frame(now) {
     const dt = Math.min(2, (now - last) / 16.7 || 1); last = now;
     let busy = false;
 
-    if (life > 0) {
-      const peak = relax(); shade();
-      life = peak > 0.05 ? life - 1 : 0;
-      if (!life) g.clearRect(0, 0, gw, gh); else busy = true;
-    }
+    // the bump follows the cursor on a soft lag and grows or sinks smoothly
+    bx += (mx - bx) * 0.1 * dt; by += (my - by) * 0.1 * dt; amp += (ampT - amp) * 0.06 * dt;
+    if (Math.abs(mx - bx) > 0.3 || Math.abs(my - by) > 0.3 || Math.abs(ampT - amp) > 0.004) busy = true;
+    draw(bx, by, amp);
 
     const px = mx + scrollX, py = my + scrollY;
     for (const c of chars) {
@@ -137,30 +102,17 @@
   }
   const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
-  const blocked = (t) => document.body.classList.contains("locked") || (t.closest && t.closest("a, button, input, textarea, select, label, .book, .fly, .postcard, .nav-pill"));
-
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
+    if (bx < -1e3) { bx = e.clientX; by = e.clientY; }    // first move: the bump starts under the cursor
     mx = e.clientX; my = e.clientY;
-    if (blocked(e.target)) pmx = null;
-    else {
-      if (pmx !== null) {                                  // draw the tool along the path, not just at each event
-        const d = Math.hypot(mx - pmx, my - pmy), n = Math.max(1, Math.ceil(d / (S * 2)));
-        for (let i = 1; i <= n; i++) press(pmx + ((mx - pmx) * i) / n, pmy + ((my - pmy) * i) / n, 7, 3.2, false);
-        life = 600;
-      }
-      pmx = mx; pmy = my;
-    }
+    ampT = document.body.classList.contains("locked") ? 0 : 1;
     kick();
   }, { passive: true });
-  addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0 || blocked(e.target)) return;
-    press(e.clientX, e.clientY, 13, 7, true); life = 600; kick();
-  });
-  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) { mx = my = -1e4; pmx = null; kick(); } });
+  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) { ampT = 0; kick(); } });
   addEventListener("resize", () => { size(); measure(); kick(); });
 
-  size();
+  size(); draw(0, 0, 0);
   // measure once the fonts and the hero entrance have settled
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => {
     document.querySelectorAll(".hl").forEach((el) => el.classList.add("is-settled")); measure();

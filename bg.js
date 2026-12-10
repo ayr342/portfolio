@@ -3,14 +3,14 @@
    rises under the paper and the stripes bend around it: spread over the top, bunched at the edge.
    The bump trails the cursor a little and sinks away when the cursor leaves the page.
    Headline letters near the cursor drift away a little, tilt, swell and spring back.
-   With ?bg=ruler in the address the background is CAD rulers instead (see drawRuler).
+   By default the background is CAD rulers with a drafting grid (see drawRuler); ?bg=zebra shows the stripes.
    Touch and reduced motion: plain paper, letters stay put. */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   /* ---------- the stripes ---------- */
   const GAP = 22, STEP = 8, SIG = 120, PUSH = 0.55;       // stripe spacing, sample step, bump radius, bulge strength
-  const RULER = new URLSearchParams(location.search).get("bg") === "ruler";
+  const RULER = new URLSearchParams(location.search).get("bg") !== "zebra";   // rulers by default, zebra stripes at ?bg=zebra
   const cv = document.createElement("canvas");
   cv.className = "bg-fx"; cv.setAttribute("aria-hidden", "true");
   document.body.prepend(cv);
@@ -46,6 +46,16 @@
   const RW = 18;
   function drawRuler(x, y, amp) {
     g.clearRect(0, 0, W, H);
+    // drafting grid that lines up with the ruler: dots every 50px, + marks every 100px, the + marks near the cursor tint cobalt
+    g.fillStyle = "rgba(21,19,15,.14)";
+    for (let i = 50; i < W; i += 50) for (let j = 50; j < H; j += 50) if (i % 100 || j % 100) g.fillRect(i - 0.5, j - 0.5, 1.2, 1.2);
+    g.lineWidth = 1;
+    for (let i = 100; i < W; i += 100) for (let j = 100; j < H; j += 100) {
+      const k = amp * Math.max(0, 1 - Math.hypot(i - x, j - y) / 180);
+      g.strokeStyle = k > 0.02 ? `rgba(36,64,176,${0.18 + 0.5 * k})` : "rgba(21,19,15,.18)";
+      const a = 3 + 2 * k;
+      g.beginPath(); g.moveTo(i - a, j + 0.5); g.lineTo(i + a, j + 0.5); g.moveTo(i + 0.5, j - a); g.lineTo(i + 0.5, j + a); g.stroke();
+    }
     g.fillStyle = "rgba(236,231,222,.85)"; g.fillRect(0, 0, W, RW); g.fillRect(0, 0, RW, H);
     g.lineWidth = 1; g.strokeStyle = "rgba(21,19,15,.22)";
     g.beginPath();

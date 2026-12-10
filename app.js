@@ -559,26 +559,6 @@
   }), { rootMargin: "0px 0px -10% 0px" });
   $$(".step", stepsEl).forEach((s) => stepIO.observe(s));
 
-  /* ================= ABOUT: skill switcher ================= */
-  const SKILLS = [
-    ["CAD modelling", "Technical drawing", "Product sketching", "Rapid prototyping", "Concept development", "Problem solving"],
-    ["Creative thinking", "Teamwork", "Curiosity and exploration", "Quick learning"],
-    ["Furniture design", "Toy design", "Automobiles", "3D visualisation"],
-  ];
-  const skillTabs = $$("#skillTabs button"), skillChips = $("#skillChips");
-  function setSkills(k) {
-    skillTabs.forEach((b, j) => { b.classList.toggle("is-active", j === k); b.setAttribute("aria-selected", j === k); b.tabIndex = j === k ? 0 : -1; });
-    skillChips.innerHTML = SKILLS[k].map((s, i) => `<li style="animation-delay:${Math.min(i * 50, 300)}ms">${s}</li>`).join("");
-  }
-  skillTabs.forEach((b) => b.addEventListener("click", () => setSkills(+b.dataset.k)));
-  $("#skillTabs").addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault(); e.stopPropagation();
-    const cur = skillTabs.findIndex((b) => b.classList.contains("is-active"));
-    const n = mod(cur + (e.key === "ArrowRight" ? 1 : -1), SKILLS.length);
-    setSkills(n); skillTabs[n].focus();
-  });
-  setSkills(0);
 
   /* ================= CASE STUDY ================= */
   const caseEl = $("#case"), caseBody = $("#caseBody"), caseProg = $("#caseProg"), caseCrumb = $("#caseCrumb");
@@ -642,8 +622,8 @@
         <div class="c-point"><span class="lbl">2023 to 2027</span><h4>B.Des Product Design</h4><p>ISDI, Atlas SkillTech University (ongoing)</p></div>
         <div class="c-point"><span class="lbl">2021 to 2023</span><h4>Senior Secondary (XII)</h4><p>RD and SH National College</p></div></div></div></section>
       <section class="c-sec"><div class="c-split"><p class="lbl c-label"><b>04</b>Skills and interests</p><div>
-        <div class="chips">${["CAD Modelling", "Technical Drawing", "Product Sketching", "Rapid Prototyping", "Concept Development", "Problem Solving"].map((s) => `<span>${s}</span>`).join("")}</div>
-        <div class="chips">${["Furniture Design", "Toy Design", "Automobiles", "3D Modelling and Visualisation"].map((s) => `<span>${s}</span>`).join("")}</div>
+        <div class="chips">${["CAD modelling", "Technical drawing", "Product sketching", "Rapid prototyping", "Concept development"].map((s) => `<span>${s}</span>`).join("")}</div>
+        <div class="chips">${["Furniture", "Toys", "Automobiles", "3D visualisation"].map((s) => `<span>${s}</span>`).join("")}</div>
         <p class="c-text" style="margin-top:24px"><a class="link-arrow" href="mailto:arynndzns@gmail.com">arynndzns@gmail.com</a></p></div></div></section>`;
     return "";
   }

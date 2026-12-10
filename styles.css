@@ -870,6 +870,6 @@ body { font-family: var(--sans); }
   .btn-go:hover .btn-ic { transform: none; }
 }
 
-/* drafting grid canvas (bg.js) sits behind everything; body is see-through so it shows */
+/* sketch layer (bg.js) sits behind everything; body is see-through so it shows */
 body { background: transparent; }
-.bg-grid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.bg-sketch { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: .85; }

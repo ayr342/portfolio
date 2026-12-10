@@ -589,8 +589,8 @@
           <rect x="140" y="86" width="250" height="34" rx="3" fill="#d6b88f"/>
           <rect x="140" y="86" width="250" height="5" fill="#e6cda8"/>
           <rect x="156" y="120" width="12" height="116" fill="#3d2a1f"/><rect x="362" y="120" width="12" height="116" fill="#3d2a1f"/>
-          <text x="265" y="74" text-anchor="middle" font-family="Geist" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52">OAK MAIN TOP</text>
-          <text id="esLabel" x="400" y="146" text-anchor="middle" font-family="Geist" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52" opacity="0">WALNUT SLIDE</text>
+          <text x="265" y="74" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52">OAK MAIN TOP</text>
+          <text id="esLabel" x="400" y="146" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" letter-spacing="1" fill="#5e5a52" opacity="0">WALNUT SLIDE</text>
         </svg>
         <div><p class="lbl">Usable surface</p><div class="readout"><span id="esOut">+0%</span><small>illustrative</small></div>
           <p>The walnut top rides out on a tongue-and-groove rail, carrying its own pair of legs.</p>

@@ -14,9 +14,9 @@ html, body { background: #ece7de; }
   --dark: #121110;
   --cx-accent: #2440b0;
 
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --serif: "Space Grotesk", system-ui, sans-serif;
+  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Space Grotesk", system-ui, sans-serif;
 
   --pad: clamp(20px, 4vw, 56px);
   --max: 1360px;
@@ -786,33 +786,33 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 32px; curs
 .fly.is-tall .fb-duo { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; }
 
 /* ==========================================================================
-   Landing refresh: editorial serif headlines, Geist text, mono labels,
+   Landing refresh: Space Grotesk throughout, sentence case labels,
    one cobalt accent. Later in the file, so it wins over the rules above.
    ========================================================================== */
 ::selection { background: var(--accent); color: #f4f0e8; }
-body { font-family: var(--sans); font-feature-settings: "ss01", "cv11"; }
+body { font-family: var(--sans); }
 
 /* labels: small mono caps */
 .lbl, .caption-3, .shelf-label, .kicker, .index-head, .step-name, .xp-when, .pc-topics legend, .spec-head .caption-3 {
-  font: 500 11px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  font: 500 12px/16px var(--sans); letter-spacing: 0; text-transform: none;
 }
 .kicker { color: var(--muted); }
 .kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; }
 
 /* display type */
-.heading-1, .hero .heading-1 { font: 400 clamp(52px, 6.4vw, 96px)/.92 var(--serif); letter-spacing: -.02em; }
-.heading-2, .process-head .heading-2, .about-right .heading-2, .contact-head .heading-2 { font: 400 clamp(40px, 5vw, 72px)/.95 var(--serif); letter-spacing: -.015em; }
-.heading-1 em, .heading-2 em { font-style: italic; color: var(--accent); }
-.tag-text { font: 400 clamp(34px, 4.6vw, 68px)/1.02 var(--serif); letter-spacing: -.015em; max-width: 1080px; }
+.heading-1, .hero .heading-1 { font: 500 clamp(44px, 4.4vw, 68px)/1.02 var(--sans); letter-spacing: -.035em; }
+.heading-2, .process-head .heading-2, .about-right .heading-2, .contact-head .heading-2 { font: 500 clamp(34px, 3.8vw, 56px)/1.04 var(--sans); letter-spacing: -.03em; }
+.heading-1 em, .heading-2 em { font-style: normal; color: var(--accent); }
+.tag-text { font: 500 clamp(28px, 3.2vw, 46px)/1.14 var(--sans); letter-spacing: -.025em; max-width: 1040px; }
 .tag-text .w { color: rgba(21, 19, 15, .2); }
-.row-title { font: 400 clamp(30px, 3.2vw, 48px)/1 var(--serif); letter-spacing: -.01em; }
-.step h3 { font: 400 clamp(30px, 2.8vw, 40px)/1 var(--serif); letter-spacing: -.01em; }
-.step-no { font: 500 13px/20px var(--mono); letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+.row-title { font: 500 clamp(24px, 2.4vw, 36px)/1.1 var(--sans); letter-spacing: -.025em; }
+.step h3 { font: 500 clamp(24px, 2.2vw, 32px)/1.15 var(--sans); letter-spacing: -.025em; }
+.step-no { font: 500 14px/20px var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--muted); padding-top: 10px; }
 .step:hover .step-no { color: var(--accent); }
-.pc-name, .watch-name { font: 400 40px/1 var(--serif); letter-spacing: -.01em; }
-.pc-stamp span { font: 400 34px/1 var(--serif); font-style: italic; }
-.fb-page h3, .fb-front h3, .fly.is-tall .fb-page h3 { font: 400 clamp(30px, 3.4vw, 44px)/1 var(--serif); letter-spacing: -.01em; }
-.c-sub, .c-quote, .variant-body h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.pc-name, .watch-name { font: 500 32px/1.1 var(--sans); letter-spacing: -.03em; }
+.pc-stamp span { font: 600 28px/1 var(--sans); letter-spacing: -.03em; }
+.fb-page h3, .fb-front h3, .fly.is-tall .fb-page h3 { font: 500 clamp(26px, 2.8vw, 36px)/1.08 var(--sans); letter-spacing: -.03em; }
+.c-sub, .c-quote, .variant-body h3 { font-family: var(--sans); font-style: normal; font-weight: 500; letter-spacing: -.025em; }
 .title-2 { font-weight: 500; letter-spacing: -.01em; }
 
 /* hero: masked headline lines */
@@ -821,7 +821,7 @@ body { font-family: var(--sans); font-feature-settings: "ss01", "cv11"; }
 .hero .heading-1 { margin: 0 0 24px; padding-bottom: 0; }
 .hero-sub { font-size: 17px; line-height: 27px; color: var(--ink-2); max-width: 460px; }
 .proof { font-size: 13px; line-height: 20px; }
-.brand-mark { font: italic 400 17px/1 var(--serif); letter-spacing: 0; }
+.brand-mark { font: 600 12px/1 var(--sans); letter-spacing: 0; }
 .brand { font-weight: 500; letter-spacing: -.01em; }
 
 /* buttons: ink pill, arrow in a disc that turns on hover */
@@ -851,20 +851,18 @@ body { font-family: var(--sans); font-feature-settings: "ss01", "cv11"; }
 .plank { background: #c39d6e; box-shadow: inset 0 2px 0 #ddbb8c, inset 0 -2px 0 #a9824f, 0 30px 36px -22px rgba(48, 32, 14, .6); }
 .plank::before { background: #dcc092; }
 .bk-title { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
-.bk-no { font: 500 11px/16px var(--mono); letter-spacing: .04em; }
+.bk-no { font: 500 12px/16px var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 
 /* index rows: ink sweep with a cobalt rule */
 .row::before { background: var(--ink); }
-.row:hover .row-title { font-style: italic; }
 .row-title { transition: letter-spacing .5s var(--ease); }
 
 @media (max-width: 767px) {
-  .heading-1, .hero .heading-1 { font-size: clamp(46px, 13vw, 60px); }
-  .tag-text { font-size: 34px; line-height: 38px; }
-  .nav-links a { font: 400 40px/44px var(--serif); letter-spacing: -.01em; }
+  .heading-1, .hero .heading-1 { font-size: clamp(34px, 9.4vw, 44px); }
+  .tag-text { font-size: 26px; line-height: 32px; }
+  .nav-links a { font: 500 32px/40px var(--sans); letter-spacing: -.03em; }
   .nav-links a::after { display: none; }
   .hero-sub { font-size: 16px; line-height: 25px; }
-  .hero .kicker { font-size: 10px; letter-spacing: .04em; }
   .hero .kicker::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

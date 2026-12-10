@@ -415,7 +415,8 @@
       const r = el.getBoundingClientRect();
       const vw = innerWidth, vh = innerHeight;
       // portrait phones: the cover flips up like a top bound notebook, so the page can use the full width
-      const tall = vh > vw && vw < 820;
+      // phones held upright only: touch screen, no hover, portrait. Computers always open sideways, whatever the window shape
+      const tall = vh > vw && vw < 820 && matchMedia("(hover: none) and (pointer: coarse)").matches;
       let H, W, fx, fy;
       if (tall) {
         W = Math.min(vw * 0.88, 460); H = Math.min(vh * 0.56, W * 1.45);

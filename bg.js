@@ -46,16 +46,9 @@
   const RW = 18;
   function drawRuler(x, y, amp) {
     g.clearRect(0, 0, W, H);
-    // drafting grid that lines up with the ruler: dots every 50px, + marks every 100px, the + marks near the cursor tint cobalt
-    g.fillStyle = "rgba(21,19,15,.42)";
-    for (let i = 50; i < W; i += 50) for (let j = 50; j < H; j += 50) if (i % 100 || j % 100) g.fillRect(i - 0.75, j - 0.75, 1.6, 1.6);
-    g.lineWidth = 1;
-    for (let i = 100; i < W; i += 100) for (let j = 100; j < H; j += 100) {
-      const k = amp * Math.max(0, 1 - Math.hypot(i - x, j - y) / 180);
-      g.strokeStyle = k > 0.02 ? `rgba(36,64,176,${0.48 + 0.45 * k})` : "rgba(21,19,15,.48)";
-      const a = 4 + 2 * k;
-      g.beginPath(); g.moveTo(i - a, j + 0.5); g.lineTo(i + a, j + 0.5); g.moveTo(i + 0.5, j - a); g.lineTo(i + 0.5, j + a); g.stroke();
-    }
+    // subtle dot grid that lines up with the ruler, one dot every 50px
+    g.fillStyle = "rgba(21,19,15,.3)";
+    for (let i = 50; i < W; i += 50) for (let j = 50; j < H; j += 50) g.fillRect(i - 0.75, j - 0.75, 1.6, 1.6);
     g.fillStyle = "rgba(236,231,222,.85)"; g.fillRect(0, 0, W, RW); g.fillRect(0, 0, RW, H);
     g.lineWidth = 1; g.strokeStyle = "rgba(21,19,15,.22)";
     g.beginPath();

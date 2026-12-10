@@ -118,7 +118,7 @@
     let busy = false;
 
     // the bump follows the cursor on a soft lag and grows or sinks smoothly
-    const lag = RULER ? 0.35 : 0.1;
+    const lag = RULER ? 1 / dt : 0.1;   // rulers: no lag, so the guides cross exactly under the cursor dot
     bx += (mx - bx) * lag * dt; by += (my - by) * lag * dt; amp += (ampT - amp) * 0.06 * dt;
     if (Math.abs(mx - bx) > 0.3 || Math.abs(my - by) > 0.3 || Math.abs(ampT - amp) > 0.004) busy = true;
     if (RULER) drawRuler(bx, by, amp); else draw(bx, by, amp);

@@ -286,9 +286,9 @@ p { text-wrap: pretty; }
     linear-gradient(180deg, rgba(0, 0, 0, .35) 0 1px, var(--c) 1px 4px, rgba(0, 0, 0, .3) 4px 5px, transparent 5px calc(100% - 5px), rgba(0, 0, 0, .3) calc(100% - 5px) calc(100% - 4px), var(--c) calc(100% - 4px)),
     repeating-linear-gradient(180deg, #e9dfc9 0 1px, #cfc3a8 1px 2px);
 }
-/* a flat stack is seen from just above its top and a little to its left (where a visitor stands), so only a thin strip
-   of the top cover and a narrow page end show, like a real pile on a shelf */
-.books .stack { transform-style: flat; perspective: 900px; perspective-origin: -25% -70px; }
+/* a flat stack is seen from just above its top and straight in front of it, so only a thin strip
+   of each top cover shows, narrowing toward the wall, with nothing poking out at the ends */
+.books .stack { transform-style: flat; perspective: 900px; perspective-origin: 50% -70px; }
 .books .stack .book.lying:last-child .bk-face { box-shadow: inset 0 7px 6px -5px rgba(0, 0, 0, .55), 4px 0 7px -3px rgba(0, 0, 0, .32), 0 5px 5px -4px rgba(0, 0, 0, .45); }
 
 /* ---------- Pull out, turn and open ---------- */

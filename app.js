@@ -35,7 +35,7 @@
       ],
     },
     {
-      id: "terragrip", no: "04", ord: 4, shelf: "projects", title: "TerraGrip", cat: "assistive", catLabel: "Ergonomics", book: { c: "#2b1d14", ink: "#d2e77e", h: 96, w: 50, mark: "04" },
+      id: "terragrip", no: "02", ord: 2, shelf: "projects", title: "TerraGrip", cat: "assistive", catLabel: "Ergonomics", book: { c: "#2b1d14", ink: "#d2e77e", h: 96, w: 50, mark: "02" },
       sub: "Ergonomic gardening trowel for elderly gardeners",
       cover: "terragrip-hero", pos: "45% 55%", thumb: "terragrip-hero",
       box: { bg: "#2d4f31", fg: "#eef2e6", band: "#a9cf8c" }, accent: "#5f7a1f",
@@ -58,7 +58,7 @@
       ],
     },
     {
-      id: "edgeside", no: "02", ord: 2, shelf: "projects", title: "EdgeSide", cat: "furniture", catLabel: "Form exploration", book: { c: "#c3301f", ink: "#f6dfb6", h: 100, w: 46, mark: "02" },
+      id: "edgeside", no: "S1", ord: 6, shelf: "misc", title: "EdgeSide", cat: "furniture", catLabel: "Form exploration", book: { c: "#c3301f", ink: "#f6dfb6", h: 100, w: 46, mark: "ES" },
       sub: "Adaptive side table for small-space living",
       cover: "edgeside-hero", pos: "68% 50%", thumb: "edgeside-hero",
       box: { bg: "#5e3d2a", fg: "#f4e9dc", band: "#d8b88d" }, accent: "#c3301f",
@@ -82,7 +82,7 @@
       ],
     },
     {
-      id: "flowsofa", no: "03", ord: 3, shelf: "projects", title: "FlowSofa", cat: "furniture", catLabel: "Form exploration", book: { c: "#2645b4", ink: "#f7e7a2", h: 84, w: 58, mark: "03" },
+      id: "flowsofa", no: "S2", ord: 7, shelf: "misc", title: "FlowSofa", cat: "furniture", catLabel: "Form exploration", book: { c: "#2645b4", ink: "#f7e7a2", h: 84, w: 58, mark: "FS" },
       sub: "A wave-form sofa with storage built into the dips",
       cover: "flowsofa-hero", pos: "40% 50%", thumb: "flowsofa-hero", fit: true,
       box: { bg: "#e4dccd", fg: "#3a2a22", band: "#9b2c1f" }, accent: "#2645b4",
@@ -101,7 +101,7 @@
       ],
     },
     {
-      id: "watch", no: "05", ord: 5, shelf: "projects", title: "Shukti & Tāra", cat: "lifestyle", catLabel: "Watch design", book: { c: "#3a2e29", ink: "#c9a35e", h: 88, w: 54, mark: "05" },
+      id: "watch", no: "03", ord: 3, shelf: "projects", title: "Shukti & Tāra", cat: "lifestyle", catLabel: "Watch design", book: { c: "#3a2e29", ink: "#c9a35e", h: 88, w: 54, mark: "03" },
       sub: "Everyday timepieces for the modern cultural woman",
       cover: "shukti-hero", pos: "58% 50%", thumb: "watch-life2",
       bookImgs: [["shukti-form", "Shukti"], ["tara-form", "Tāra"]],
@@ -122,8 +122,8 @@
       ],
     },
     {
-      id: "packaging", no: "06", ord: 6, shelf: "projects", title: "Pen Packaging", spine: "Packaging", cat: "packaging", catLabel: "Packaging design",
-      book: { c: "#0b0b0b", ink: "#cfae62", h: 80, w: 48, mark: "06", pose: "lean" },
+      id: "packaging", no: "04", ord: 4, shelf: "projects", title: "Pen Packaging", spine: "Packaging", cat: "packaging", catLabel: "Packaging design",
+      book: { c: "#0b0b0b", ink: "#cfae62", h: 80, w: 48, mark: "04", pose: "lean" },
       sub: "A layered unboxing for a Montblanc rollerball pen",
       cover: "pk-final2", pos: "50% 50%", thumb: "pk-sec2", accent: "#b8901f",
       meta: [["Focus", "Packaging design"], ["Team", "Harshith Iyer, Aryan Pillai, Ashay Bandvalkar"], ["Audience", "Gift buyers and collectors, 30 to 65"], ["Scope", "Primary and secondary packaging"]],
@@ -154,15 +154,15 @@
 
     /* ---- Miscellaneous shelf ---- */
     {
-      id: "puc", no: "07", ord: 6.5, shelf: "projects", title: "P.U.C Kiosk", spine: "PUC Kiosk", cat: "interaction", catLabel: "Interaction design",
-      book: { c: "#232427", ink: "#f2c230", h: 90, w: 56, mark: "07" },
+      id: "puc", no: "05", ord: 5, shelf: "projects", title: "P.U.C Kiosk", spine: "PUC Kiosk", cat: "interaction", catLabel: "Interaction design",
+      book: { c: "#232427", ink: "#f2c230", h: 36, w: 184, mark: "05", pose: "lying" },
       sub: "A self-service Pollution Under Control test for Indian petrol stations",
       cover: "puc-hero", pos: "50% 50%", thumb: "puc-hero", accent: "#c99a12",
       meta: [["Focus", "Digital interaction design"], ["Team", "Aryan Pillai, Aaditya Karwa, Ashay Bandvalkar, Sara Khan"], ["Research", "Operator interviews + survey of 21 drivers"], ["Scope", "Portal, kiosk and VR training world"]],
       blocks: [],
     },
     {
-      id: "sketching", no: "S1", ord: 7, shelf: "misc", title: "Sketching", cat: "skill", catLabel: "Skill showcase",
+      id: "sketching", no: "S3", ord: 8, shelf: "misc", title: "Sketching", cat: "skill", catLabel: "Skill showcase",
       book: { c: "#e8b931", ink: "#2a2310", h: 90, w: 52, mark: "SK" },
       sub: "Pencil, pen, marker and digital sketches, from form studies to finished renders",
       cover: "sk-bag-render", pos: "50% 50%", thumb: "sk-bags", accent: "#a87a0c",
@@ -180,7 +180,7 @@
       ],
     },
     {
-      id: "modelling", no: "S2", ord: 8, shelf: "misc", title: "3D Modelling", cat: "skill", catLabel: "Skill showcase",
+      id: "modelling", no: "S4", ord: 9, shelf: "misc", title: "3D Modelling", cat: "skill", catLabel: "Skill showcase",
       book: { c: "#2f6fdb", ink: "#f2f6ff", h: 100, w: 56, mark: "3D" },
       sub: "CAD explorations and product renders in Fusion 360, Blender and KeyShot",
       cover: null, thumb: "cad-board", accent: "#2f6fdb",
@@ -196,7 +196,7 @@
       ],
     },
     {
-      id: "resume", no: "S3", ord: 9, shelf: "misc", title: "Résumé", cat: "profile", catLabel: "One page",
+      id: "resume", no: "S5", ord: 10, shelf: "misc", title: "Résumé", cat: "profile", catLabel: "One page",
       book: { c: "#2b4a6b", ink: "#f2ece0", h: 32, w: 170, mark: "CV", pose: "lying" },
       sub: "Education, experience and skills on one page",
       cover: null, thumb: null, accent: "#d9531e",
@@ -204,7 +204,7 @@
       blocks: [{ t: "resume" }],
     },
     {
-      id: "about", no: "S4", ord: 10, shelf: "misc", title: "About me", cat: "profile", catLabel: "Profile",
+      id: "about", no: "S6", ord: 11, shelf: "misc", title: "About me", cat: "profile", catLabel: "Profile",
       book: { c: "#6d5f4f", ink: "#f4efe6", h: 40, w: 196, mark: "AP", pose: "lying" },
       sub: "Industrial Design student at ISDI, Atlas SkillTech University",
       cover: "about-photo", pos: "50% 30%", thumb: "about-photo", accent: "#d9531e",
@@ -290,10 +290,12 @@
       lastBook = b;
       pullOut(i, b);
     });
-    if ((bk.pose || "").includes("lying")) $("#stackMisc").appendChild(b);
+    if ((bk.pose || "").includes("lying")) $(p.shelf === "misc" ? "#stackMisc" : "#stackProjects").appendChild(b);
     else $(p.shelf === "misc" ? "#booksMisc" : "#booksProjects").appendChild(b);
     books.push(b);
   });
+  [["projects", "#countProjects"], ["misc", "#countMisc"]].forEach(([sh, id]) =>
+    $(id).textContent = String(P.filter((p) => p.shelf === sh).length).padStart(2, "0") + " books");
 
   /* ---------- shelf physics: each upright book is a damped rotational spring.
      Books pivot on their bottom corner, knock their neighbours when they tip,

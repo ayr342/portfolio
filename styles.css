@@ -177,6 +177,8 @@ p { text-wrap: pretty; }
 
 /* lying books, stacked at the end of the shelf */
 .stack { order: 99; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; }
+#stackProjects { margin-left: 18px; }
+@media (max-width: 600px) { #stackProjects { margin-left: 8px; } #stackProjects .book.lying { width: calc(var(--bh) * 140 / 220); } }
 .book.lying { width: calc(var(--bh) * var(--w) / 220); height: calc(var(--bh) * var(--h) / 220); transition: transform .5s var(--ease); }
 /* lying flat: the front cover faces up, the page block shows at the side */
 .book.lying::before {

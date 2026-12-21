@@ -154,6 +154,14 @@
 
     /* ---- Miscellaneous shelf ---- */
     {
+      id: "puc", no: "07", ord: 6.5, shelf: "projects", title: "P.U.C Kiosk", spine: "PUC Kiosk", cat: "interaction", catLabel: "Interaction design",
+      book: { c: "#232427", ink: "#f2c230", h: 90, w: 56, mark: "07" },
+      sub: "A self-service Pollution Under Control test for Indian petrol stations",
+      cover: "puc-hero", pos: "50% 50%", thumb: "puc-hero", accent: "#c99a12",
+      meta: [["Focus", "Digital interaction design"], ["Team", "Aryan Pillai, Aaditya Karwa, Ashay Bandvalkar, Sara Khan"], ["Research", "Operator interviews + survey of 21 drivers"], ["Scope", "Portal, kiosk and VR training world"]],
+      blocks: [],
+    },
+    {
       id: "sketching", no: "S1", ord: 7, shelf: "misc", title: "Sketching", cat: "skill", catLabel: "Skill showcase",
       book: { c: "#e8b931", ink: "#2a2310", h: 90, w: 52, mark: "SK" },
       sub: "Pencil, pen, marker and digital sketches, from form studies to finished renders",
@@ -630,7 +638,7 @@
   }
 
   // project id → folder in showcases/
-  const SHOWCASE = { anchor: "anchor", terragrip: "terragrip", edgeside: "edgeside", flowsofa: "flowsofa", packaging: "pen-packaging", watch: "shukti-tara" };
+  const SHOWCASE = { anchor: "anchor", terragrip: "terragrip", edgeside: "edgeside", flowsofa: "flowsofa", packaging: "pen-packaging", watch: "shukti-tara", puc: "puc" };
   // the showcase's own menu asks to switch project or go back to the shelves
   addEventListener("message", (e) => {
     const s = e.data && e.data.showcase;
@@ -715,7 +723,7 @@
     const ni = same[(same.indexOf(i) + 1) % same.length], nx = P[ni];
     caseBody.style.setProperty("--accent", p.accent);
     caseBody.classList.toggle("c-fit", !!p.fit);
-    const kick = p.shelf === "misc" ? `Miscellaneous · ${p.catLabel}` : `Project ${p.no} of 06 · ${p.catLabel}`;
+    const kick = p.shelf === "misc" ? `Miscellaneous · ${p.catLabel}` : `Project ${p.no} of ${String(P.filter((q) => q.shelf === "projects").length).padStart(2, "0")} · ${p.catLabel}`;
     caseCrumb.textContent = kick;
     // projects with a product showcase: show that page instead of the block layout
     const show = SHOWCASE[p.id];

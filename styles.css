@@ -260,6 +260,34 @@ p { text-wrap: pretty; }
 .book.lying .bk-l { --sh: 270deg; }
 /* the upper flat book sits right on the lower one's cover */
 .books .stack .book.lying:first-child { margin-bottom: 0; }
+/* flat books, closer to the real thing: a rounded spine, a lit cloth cover with its hinge groove,
+   page ends recessed between the boards with the spine cloth wrapping round the front, a little twist */
+.book.lying .bk-face {
+  border-radius: 3px / 9px;
+  background:
+    var(--grain),
+    linear-gradient(90deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 2%, rgba(0, 0, 0, 0) 98%, rgba(0, 0, 0, .3)),
+    linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .08) 12%, rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, .04) 48%, rgba(0, 0, 0, .1) 72%, rgba(0, 0, 0, .55) 100%),
+    var(--c);
+}
+.book.lying .bk-top {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, rgba(255, 255, 255, .1) 1px 3px, transparent 3px 9px, rgba(0, 0, 0, .3) 9px 10px, rgba(255, 255, 255, .08) 10px 11px, transparent 11px),
+    linear-gradient(180deg, rgba(0, 0, 0, .4), rgba(0, 0, 0, .05) 55%, rgba(255, 255, 255, .1)),
+    linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, 0) 3%, rgba(0, 0, 0, 0) 97%, rgba(0, 0, 0, .25)),
+    var(--grain), var(--c);
+}
+.book.lying .bk-sd { --front: 90deg; }
+.book.lying .bk-l { --front: 270deg; }
+.book.lying .bk-sd {
+  background:
+    linear-gradient(var(--front), var(--c) 0 5px, rgba(0, 0, 0, .3) 5px 6px, transparent 6px),
+    linear-gradient(var(--sh, 90deg), rgba(40, 28, 14, .12), rgba(40, 28, 14, .55)),
+    linear-gradient(180deg, rgba(0, 0, 0, .35) 0 1px, var(--c) 1px 4px, rgba(0, 0, 0, .3) 4px 5px, transparent 5px calc(100% - 5px), rgba(0, 0, 0, .3) calc(100% - 5px) calc(100% - 4px), var(--c) calc(100% - 4px)),
+    repeating-linear-gradient(180deg, #e9dfc9 0 1px, #cfc3a8 1px 2px);
+}
+.books .stack .book.lying:first-child { rotate: y -5deg; }
+.books .stack .book.lying:last-child .bk-face { box-shadow: inset 0 7px 6px -5px rgba(0, 0, 0, .55), 4px 0 7px -3px rgba(0, 0, 0, .32), 0 5px 5px -4px rgba(0, 0, 0, .45); }
 
 /* ---------- Pull out, turn and open ---------- */
 .fly { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }

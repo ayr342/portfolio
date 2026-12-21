@@ -289,6 +289,11 @@ p { text-wrap: pretty; }
 /* a flat stack is seen from just above its top and straight in front of it, so only a thin strip
    of each top cover shows, narrowing toward the wall, with nothing poking out at the ends */
 .books .stack { transform-style: flat; perspective: 900px; perspective-origin: 50% -70px; }
+/* spine lettering on flat books shrinks with the book, so the title and number always fit (desktop; phones have their own sizes) */
+@media (min-width: 601px) {
+  .book.lying .bk-title { font-size: min(14px, calc(var(--bh) * .062)); }
+  .book.lying .bk-no { font-size: min(12px, calc(var(--bh) * .053)); }
+}
 .books .stack .book.lying:last-child .bk-face { box-shadow: inset 0 7px 6px -5px rgba(0, 0, 0, .55), 4px 0 7px -3px rgba(0, 0, 0, .32), 0 5px 5px -4px rgba(0, 0, 0, .45); }
 
 /* ---------- Pull out, turn and open ---------- */

@@ -251,8 +251,10 @@ body{--bg:#232427;--fg:#F2C230;--ink:#141517;--paper:#FFF4C4;--white:#ECEAE5}
   .stats>div:nth-child(n+3){border-top:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
   .field{grid-template-columns:1fr 1fr}.field>figure:first-child{grid-column:span 2;grid-row:auto}.field>figure:first-child .figure{aspect-ratio:4/3}
   .flow{grid-template-columns:1fr 1fr}.impact{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}
-  .impact>div:nth-child(2){padding-right:0}.impact>div:nth-child(3){padding-left:0;border-left:0}
-  .impact>div:nth-child(n+3){margin-top:20px;padding-top:20px;border-top:2px dotted color-mix(in oklab,var(--bg) 40%,transparent)}
+  .impact>div{padding:24px clamp(16px,3vw,28px)}
+  .impact>div:nth-child(odd){padding-left:0}.impact>div:nth-child(even){padding-right:0}
+  .impact>div:nth-child(-n+2){padding-top:0}.impact>div:nth-child(n+3){padding-bottom:0;border-top:2px dotted color-mix(in oklab,var(--bg) 40%,transparent)}
+  .impact>div:nth-child(3){border-left:0}
   .impact b{font-size:clamp(34px,9vw,60px)}
   .vr__links{align-items:flex-start}
 }

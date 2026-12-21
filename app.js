@@ -154,16 +154,16 @@
 
     /* ---- Miscellaneous shelf ---- */
     {
-      id: "puc", no: "05", ord: 5, shelf: "projects", title: "P.U.C Kiosk", spine: "PUC Kiosk", cat: "interaction", catLabel: "Interaction design",
-      book: { c: "#232427", ink: "#f2c230", h: 50, w: 184, mark: "05", pose: "lying" },
+      id: "puc", no: "05", ord: 5, shelf: "projects", title: "PUC Reimagined", spine: "PUC Reimagined", cat: "interaction", catLabel: "Interaction design",
+      book: { c: "#232427", ink: "#f2c230", h: 42, w: 214, mark: "05", pose: "lying" },
       sub: "A self-service Pollution Under Control test for Indian petrol stations",
       cover: "puc-hero", pos: "50% 50%", thumb: "puc-hero", accent: "#c99a12",
       meta: [["Focus", "Digital interaction design"], ["Team", "Aryan Pillai, Aaditya Karwa, Ashay Bandvalkar, Sara Khan"], ["Research", "Operator interviews + survey of 21 drivers"], ["Scope", "Portal, kiosk and VR training world"]],
       blocks: [],
     },
     {
-      id: "xerox", no: "06", ord: 5.5, shelf: "projects", title: "Print & Xerox", spine: "Print & Xerox", cat: "service", catLabel: "Service design",
-      book: { c: "#16223a", ink: "#01d09c", h: 46, w: 200, mark: "06", pose: "lying" },
+      id: "xerox", no: "06", ord: 5.5, shelf: "projects", title: "Print & Xerox Redesigned", spine: "Xerox Redesigned", cat: "service", catLabel: "Service design",
+      book: { c: "#16223a", ink: "#01d09c", h: 46, w: 232, mark: "06", pose: "lying" },
       sub: "A campus print and Xerox service, redesigned around one order ID",
       cover: "xerox-hero", pos: "50% 50%", thumb: "xerox-hero", accent: "#01a87e",
       meta: [["Focus", "Service design"], ["Team", "Aryan Pillai, Mrinalini N Nambiar, Niyati Shah"], ["Research", "Survey of 38 students, 4 operator interviews"], ["Scope", "Student app, floor kiosk and operator ledger"]],

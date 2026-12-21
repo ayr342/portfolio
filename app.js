@@ -162,7 +162,7 @@
       blocks: [],
     },
     {
-      id: "xerox", no: "06", ord: 5.5, shelf: "projects", title: "Printing Service Redesigned", spine: "Printing Service", cat: "service", catLabel: "Service design",
+      id: "xerox", no: "06", ord: 5.5, shelf: "projects", title: "Print & Xerox Redesigned", spine: "Printing Service", cat: "service", catLabel: "Service design",
       book: { c: "#16223a", ink: "#01d09c", h: 46, w: 232, mark: "06", pose: "lying" },
       sub: "A campus print and Xerox service, redesigned around one order ID",
       cover: "xerox-hero", pos: "50% 50%", thumb: "xerox-hero", accent: "#01a87e",

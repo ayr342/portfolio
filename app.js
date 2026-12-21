@@ -155,7 +155,7 @@
     /* ---- Miscellaneous shelf ---- */
     {
       id: "puc", no: "05", ord: 5, shelf: "projects", title: "P.U.C Kiosk", spine: "PUC Kiosk", cat: "interaction", catLabel: "Interaction design",
-      book: { c: "#232427", ink: "#f2c230", h: 36, w: 184, mark: "05", pose: "lying" },
+      book: { c: "#232427", ink: "#f2c230", h: 50, w: 184, mark: "05", pose: "lying" },
       sub: "A self-service Pollution Under Control test for Indian petrol stations",
       cover: "puc-hero", pos: "50% 50%", thumb: "puc-hero", accent: "#c99a12",
       meta: [["Focus", "Digital interaction design"], ["Team", "Aryan Pillai, Aaditya Karwa, Ashay Bandvalkar, Sara Khan"], ["Research", "Operator interviews + survey of 21 drivers"], ["Scope", "Portal, kiosk and VR training world"]],

@@ -224,6 +224,56 @@ p { text-wrap: pretty; }
 .book.lying .bk-face::after { display: none; }
 .book.lying .bk-stripes { width: 8px; border-left: 2px solid var(--ink); border-right: 1px solid var(--ink); opacity: .7; }
 .book.lying::after { background: repeating-linear-gradient(180deg, #f1e9d8 0 1px, #dcd0b6 1px 2px); }
+/* realism pass 2: seen at shelf height, so only a thin shaded sliver of page top shows and no side board;
+   matte cloth instead of a glossy highlight; muted dyes; shadows where books meet the wall and the shelf */
+.book { filter: saturate(.8) brightness(.97); }
+.book::before { left: 1px; right: 1px; top: -3px; height: 3px; transform: none; filter: brightness(.82); box-shadow: inset 0 0 0 1px var(--c), inset 0 -1px 0 rgba(0, 0, 0, .25); }
+.book:not(.lying)::after { display: none; }
+.bk-face {
+  background:
+    var(--grain),
+    linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 3%, rgba(0, 0, 0, 0) 88%, rgba(0, 0, 0, .3)),
+    linear-gradient(90deg, rgba(0, 0, 0, .38) 0%, rgba(0, 0, 0, .08) 8%, rgba(255, 255, 255, .07) 24%, rgba(255, 255, 255, .02) 42%, rgba(0, 0, 0, .06) 64%, rgba(0, 0, 0, .3) 92%, rgba(0, 0, 0, .5) 100%),
+    var(--c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 6px 2px 12px -4px rgba(30, 20, 10, .45), 0 4px 4px -3px rgba(0, 0, 0, .5);
+}
+.bk-title, .bk-no { opacity: .9; }
+/* ambient shade on the wall just above the shelf, under and between the books */
+.books { gap: 1px; background: linear-gradient(0deg, rgba(60, 40, 20, .2), rgba(60, 40, 20, 0) 28px) 0 100% / 100% 34px no-repeat; }
+.book.lying::before { top: -5px; height: 5px; transform: none; filter: brightness(1.06); }
+.book.lying::after { right: -5px; width: 5px; transform: none; }
+.book.lying .bk-face {
+  background:
+    var(--grain),
+    linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, 0) 3%, rgba(0, 0, 0, 0) 97%, rgba(0, 0, 0, .3)),
+    linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .36) 100%),
+    var(--c);
+}
+.stack .book.lying:first-child { margin-bottom: 5px; }
+/* depth: seen from a little above (the same view as the shelf's top face), so each book shows its top
+   in perspective, boards at the sides and the page block between them, darker toward the wall */
+.book:not(.lying)::before {
+  left: 0; right: 0; top: -9px; height: 9px; transform: none; filter: none; border-radius: 0; box-shadow: none;
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .04)),
+    linear-gradient(90deg, var(--c) 0 3px, transparent 3px calc(100% - 3px), var(--c) calc(100% - 3px)),
+    repeating-linear-gradient(90deg, #efe6d2 0 1px, #d8ccb2 1px 2px);
+}
+.bk-face {
+  border-radius: 7px 7px 3px 3px / 5px 5px 2px 2px;
+  background:
+    var(--grain),
+    linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(0, 0, 0, 0) 2%, rgba(0, 0, 0, 0) 90%, rgba(0, 0, 0, .3)),
+    linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .18) 9%, rgba(255, 255, 255, .1) 26%, rgba(255, 255, 255, .12) 34%, rgba(255, 255, 255, .03) 48%, rgba(0, 0, 0, .1) 68%, rgba(0, 0, 0, .38) 90%, rgba(0, 0, 0, .6) 100%),
+    var(--c);
+}
+.book.lying::before {
+  top: -8px; height: 8px; filter: none; border-radius: 0; box-shadow: none;
+  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(255, 255, 255, .1)), var(--grain), var(--c);
+}
+.stack .book.lying:first-child { margin-bottom: 8px; }
 
 /* ---------- Pull out, turn and open ---------- */
 .fly { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }

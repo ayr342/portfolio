@@ -1,0 +1,568 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print & Xerox: a campus print service, redesigned — Aryan Pillai</title><meta name="description" content="Service design for a college print and Xerox counter: research at four shops, a service blueprint, and a student app, floor kiosk and operator ledger built around one order ID. Team project by Aryan Pillai, Mrinalini N Nambiar and Niyati Shah.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.1.0/wdth.css">
+<style>
+/* shared showcase system */
+/* Aryan Pillai — product showcase system */
+:root{
+  --bg:#E8501C; --fg:#FFE6C7; --ink:#1E120B; --soft:color-mix(in oklab,var(--fg) 78%,var(--bg));
+  --pad:clamp(20px,4vw,56px);
+  --max:1320px;
+  --font:"Archivo Variable","Archivo",ui-sans-serif,system-ui,sans-serif;
+  --wd:125; /* display width */
+  --dw:820; /* display weight */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--fg) var(--bg);scrollbar-width:thin}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:clamp(16px,1.05vw,18px);line-height:1.55;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:999px}
+
+/* paper grain, like the reference's printed texture */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.no-grain::before{opacity:.09;mix-blend-mode:screen}
+
+/* ---------- type ---------- */
+.display{font-variation-settings:"wdth" var(--wd);font-weight:var(--dw);text-transform:uppercase;line-height:.86;letter-spacing:-.025em;text-wrap:balance}
+.d-xxl{font-size:clamp(64px,15.5vw,250px)}
+.d-xl{font-size:clamp(52px,10vw,168px)}
+.d-l{font-size:clamp(40px,6.6vw,112px)}
+.d-m{font-size:clamp(32px,4.2vw,68px)}
+.d-s{font-size:clamp(24px,2.4vw,38px);line-height:.95}
+.lede{font-size:clamp(18px,1.5vw,24px);line-height:1.4;max-width:34ch;text-wrap:pretty}
+.small{font-size:13px;line-height:1.4;letter-spacing:.01em}
+.meta{font-size:14px;line-height:1.35;max-width:24ch;color:var(--soft)}
+p{max-width:62ch;text-wrap:pretty}
+.muted{color:var(--soft)}
+
+/* ---------- chrome ---------- */
+.nav{position:fixed;inset:16px var(--pad) auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav__group{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.5em;height:44px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-size:12px;font-weight:700;font-variation-settings:"wdth" 112;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;transition:transform .5s var(--ease),background .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill:active{transform:translateY(0) scale(.97)}
+.pill[aria-current="page"]{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.pill--big{height:56px;padding:0 26px;font-size:13px}
+.pill svg{width:16px;height:16px}
+.nav__name{font-size:12px}
+@media (max-width:1240px){.nav__projects{display:none}}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.rule{height:0;border:0;border-top:2px dotted var(--fg);opacity:.9}
+section{position:relative}
+.sec{padding:clamp(88px,12vw,180px) 0}
+.sec--tight{padding:clamp(56px,7vw,100px) 0}
+
+/* ---------- tumble: pinned product over scrolling beats ---------- */
+.tumble{position:relative}
+.tumble__stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:2;pointer-events:none;overflow:hidden}
+.tumble__obj{position:relative;width:var(--objw,min(58vw,680px));will-change:transform}
+.tumble__obj img{width:100%;filter:drop-shadow(0 38px 36px rgb(0 0 0 / .32)) drop-shadow(0 8px 10px rgb(0 0 0 / .18))}
+.tumble__obj img+img{position:absolute;inset:0;margin:auto;height:auto;top:50%;transform:translateY(-50%)}
+.tumble__obj img:not(.is-on){opacity:0}
+.tumble__beats{margin-top:-100vh;margin-top:-100svh;position:relative;z-index:1}
+.beat{min-height:115vh;min-height:115svh;display:flex;align-items:center;padding:110px var(--pad) 60px;position:relative}
+.beat--hero{min-height:100vh;min-height:100svh;flex-direction:column;align-items:stretch;justify-content:space-between;padding-top:92px;padding-bottom:28px}
+.beat__copy{max-width:var(--max);width:100%;margin:0 auto}
+.beat--right .beat__copy{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.beat--center .beat__copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.beat__copy p{margin-top:22px}
+.beat .over{position:relative;z-index:3}
+
+.hero__top{text-align:center}
+.hero__top p{margin-inline:auto}
+.hero__kicker{font-size:12px;font-weight:600;margin-bottom:10px;color:var(--soft)}
+.hero__title{display:block}
+/* "TerraGrip" is 9 letters: size it down so the whole word fits the screen */
+.hero__title.d-xxl{font-size:clamp(40px,11.5vw,190px)}
+.hero__sub{margin-top:.18em}
+.hero__bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;position:relative;z-index:3}
+.hero__bottom .meta{color:var(--fg)}
+.hero__line{margin:14px 0 6px}
+.split-letters span{display:inline-block}
+
+/* ---------- content blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.grid2--top{align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px clamp(24px,5vw,80px);align-items:flex-end;margin-bottom:clamp(40px,6vw,80px)}.head>.display{flex:0 1 auto;max-width:100%}.head>p{flex:0 1 380px;margin:0}@media (max-width:600px){.head>.display{font-size:clamp(28px,8.6vw,40px)}}
+.head p{color:var(--soft)}
+@media (max-width:860px){.head{grid-template-columns:1fr}}
+
+.facts{list-style:none;display:grid;gap:0}
+.facts li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:22px 0;border-top:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+.facts li:last-child{border-bottom:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+.facts h3{font-size:clamp(18px,1.5vw,22px);font-weight:700;font-variation-settings:"wdth" 112;line-height:1.15;margin-bottom:4px}
+.facts p{color:var(--soft);font-size:.95em}
+.ico{width:56px;height:56px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center}
+.ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(20px,3vw,40px)}
+.steps li{display:flex;flex-direction:column;gap:14px}
+.steps .n{font-variation-settings:"wdth" 125;font-weight:820;font-size:clamp(40px,4vw,64px);line-height:.9}
+.steps h3{font-size:19px;font-weight:700;font-variation-settings:"wdth" 110;line-height:1.2}
+.steps p{color:var(--soft);font-size:.95em}
+
+.panel{background:var(--fg);color:var(--bg);border-radius:clamp(20px,2.4vw,36px);padding:clamp(28px,4vw,64px)}
+.panel .muted,.panel p{color:color-mix(in oklab,var(--bg) 82%,var(--fg))}
+.panel ::selection{background:var(--bg);color:var(--fg)}
+.paper{background:var(--paper,#F4EDE1);border-radius:clamp(20px,2.4vw,36px);padding:clamp(20px,3vw,44px)}
+
+.figure{border-radius:clamp(16px,2vw,28px);overflow:hidden}
+.figure img{width:100%;height:100%;object-fit:cover}
+.cap{margin-top:12px;font-size:13px;color:var(--soft);max-width:48ch}
+.bleed{width:100%;height:min(92vh,900px);overflow:hidden;position:relative}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.bleed .cap{position:absolute;left:var(--pad);bottom:24px;color:#fff;text-shadow:0 1px 12px rgb(0 0 0 / .5);margin:0}
+
+/* horizontal sketch strip (native scroll) */
+.strip{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 24px;scrollbar-width:thin}
+.strip>*{flex:0 0 auto;scroll-snap-align:start}
+.strip .paper{width:min(78vw,520px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.strip .paper img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.strip .paper p{color:#3b302a;font-size:15px}
+
+.quote{font-variation-settings:"wdth" 112;font-weight:500;font-size:clamp(26px,3.2vw,48px);line-height:1.12;letter-spacing:-.015em;max-width:24ch;text-wrap:balance}
+.quote cite{display:block;margin-top:18px;font-style:normal;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,24px)}
+.swatch{display:flex;flex-direction:column;gap:10px}
+.swatch i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 18px 30px -16px rgb(0 0 0 / .45)}
+.swatch b{font-weight:700;font-size:15px;line-height:1.2;font-variation-settings:"wdth" 110}
+.swatch span{font-size:13px;color:var(--soft)}
+@media (max-width:700px){.swatches{grid-template-columns:repeat(2,1fr)}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--fg);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+
+/* ---------- next project ---------- */
+.next{display:block;text-decoration:none;padding:clamp(80px,10vw,150px) 0 clamp(40px,5vw,60px);text-align:center}
+.next .small{color:var(--soft);margin-bottom:14px}
+.next .display{transition:letter-spacing .7s var(--ease)}
+.next:hover .display{letter-spacing:.01em}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:28px var(--pad) 32px;font-size:13px;color:var(--soft);border-top:2px dotted color-mix(in oklab,var(--fg) 50%,transparent)}
+.foot a{color:var(--fg)}
+
+/* reveal (only one load moment uses heavy motion) */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .pill,.next .display{transition:none}
+}
+@media (max-width:700px){
+  .tumble__obj{width:var(--objw-m,80vw)}
+  .beat{min-height:100svh;align-items:flex-end;padding-bottom:12vh}
+  .beat--hero{align-items:stretch}
+  .hero__bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* load moment */
+.split-letters .w{display:inline-block;white-space:nowrap;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
+.split-letters .ch{display:inline-block;transform:translateY(108%);transition:transform 1.15s var(--ease) calc(var(--i)*48ms + 120ms)}
+.loaded .split-letters .ch{transform:none}
+.tumble__stage{animation:settle 1.6s var(--ease) .25s both}
+@keyframes settle{from{opacity:0;transform:scale(.86) rotate(-6deg)}to{opacity:1;transform:none}}
+.hero__bottom,.hero__sub,.hero__kicker{animation:rise 1s var(--ease) .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.split-letters .ch{transform:none;transition:none}.tumble__stage,.hero__bottom,.hero__sub,.hero__kicker{animation:none}}
+
+/* photo stage variant: full-bleed image that the scroll zooms through */
+.tumble__obj.is-photo{width:100vw;height:100vh;height:100svh}
+.tumble__obj.is-photo img{width:100%;height:100%;object-fit:cover;filter:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.tumble--photo .beat .lede{color:var(--fg)}
+.tumble--photo .tumble__stage{z-index:0}
+.tumble--photo .beat h2{text-shadow:0 2px 40px rgb(0 0 0 / .45)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tumble--under .tumble__stage{z-index:0}
+@media (max-width:700px){
+  .tumble__stage{z-index:0}
+  .tumble__obj.is-photo img{object-fit:contain;-webkit-mask-image:none;mask-image:none}
+  .beat .lede{text-shadow:0 1px 6px var(--bg)}
+}
+
+</style>
+<style>
+html{scrollbar-color:#01D09C #16223A}
+body{--bg:#16223A;--fg:#01D09C;--ink:#0D1424;--paper:#E6F6F0;--white:#E8EDF3}
+.xhero{padding-bottom:28px;overflow-x:clip}
+.fan{position:relative;flex:1;min-height:clamp(220px,38vh,440px);margin:-1vh 0 18px}
+.fan img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform-origin:50% 100%;transform:var(--t);filter:drop-shadow(0 26px 40px rgb(0 0 0 / .45));
+  animation:fan-in 1.2s var(--ease) calc(var(--d) + .5s) both;transition:translate .45s var(--ease)}
+.fan img:hover{translate:0 -16px}
+@keyframes fan-in{from{transform:translateX(-50%) translateY(40%);opacity:0}to{transform:var(--t);opacity:1}}
+@media (prefers-reduced-motion:reduce){.fan img{animation:none;transition:none}}
+@media (max-width:860px){.fan{min-height:clamp(220px,38vh,360px);margin-top:16px}}
+.hero__title.d-xxl{font-size:clamp(40px,10vw,168px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+.stats>div{padding:26px 24px 26px 0}
+.stats>div+div{padding-left:24px;border-left:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+.stats b{display:block;font-variation-settings:"wdth" 125;font-weight:820;font-size:clamp(36px,4vw,64px);line-height:.9;white-space:nowrap}
+.stats span{display:block;margin-top:10px;color:var(--white);font-size:15px;max-width:22ch}
+.field{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:clamp(10px,1.4vw,18px)}
+.field figure:not(:first-child) .figure{aspect-ratio:4/3}
+.field>figure:first-child{grid-row:span 2}
+.field figcaption{margin-top:8px;font-size:13px;color:var(--soft)}
+.field figcaption b{color:var(--white);font-weight:700}
+.field figure{display:flex;flex-direction:column}
+.field figure .figure{flex:1}
+.story img{width:100%;border-radius:clamp(14px,1.6vw,24px)}
+.paper img{width:100%;border-radius:8px}
+.barriers{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,24px)}
+.barriers li{border-top:2px solid var(--fg);padding-top:16px}
+.barriers b{display:block;font-variation-settings:"wdth" 125;font-weight:820;font-size:clamp(30px,3vw,46px);line-height:.9;margin-bottom:12px}
+.barriers h3{font-size:18px;font-weight:700;font-variation-settings:"wdth" 110;line-height:1.2;margin-bottom:6px;color:var(--white)}
+.barriers p{color:var(--soft);font-size:.92em}
+.roots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.roots p{border:2px dotted color-mix(in oklab,var(--fg) 55%,transparent);border-radius:16px;padding:18px 22px;color:var(--white);font-weight:600}
+.roots span{display:block;color:var(--fg);font-size:13px;font-weight:600;margin-bottom:4px}
+.change{width:100%;border-collapse:collapse;margin-top:clamp(28px,4vw,48px);font-size:15px}
+.change th{text-align:left;font-weight:700;color:var(--fg);padding:0 16px 12px 0;font-variation-settings:"wdth" 110}
+.change td{padding:14px 16px 14px 0;border-top:1px solid color-mix(in oklab,var(--white) 18%,transparent);vertical-align:top}
+.change td:first-child{color:var(--white);font-weight:700;width:18%}
+.change td:nth-child(2){color:var(--soft);width:38%}
+.change td:last-child{color:var(--white)}
+.touch{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.touch li{border-top:2px solid var(--fg);padding-top:16px}
+.touch h3{font-size:20px;font-weight:700;font-variation-settings:"wdth" 110;color:var(--white);margin-bottom:6px}
+.touch p{color:var(--soft);font-size:.95em}
+.touch small{display:block;margin-top:10px;color:var(--fg);font-weight:600;font-size:13px}
+.phones{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,24px)}
+.phones li{display:flex;flex-direction:column;gap:12px}
+.phones img{width:100%;filter:drop-shadow(0 18px 30px rgb(0 0 0 / .35))}
+.phones h3,.flow h3{font-size:17px;font-weight:700;font-variation-settings:"wdth" 110;color:var(--white)}
+.phones h3 span,.flow h3 span{font-variation-settings:"wdth" 125;font-weight:820;color:var(--fg);margin-right:.4em}
+.phones p,.flow p{color:var(--soft);font-size:.9em;margin-top:-6px}
+.try{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(40px,5vw,72px);padding:clamp(26px,3.6vw,52px);border-radius:clamp(20px,2.4vw,36px);background:var(--fg);color:var(--bg);text-decoration:none;transition:transform .5s var(--ease)}
+.try .display{display:block;color:var(--bg)}
+.try p{margin-top:16px;font-size:16px;font-weight:600;max-width:52ch}
+.try b{font-variation-settings:"wdth" 125;font-weight:820;letter-spacing:.06em;background:var(--bg);color:var(--fg);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.try__go{flex:none;display:grid;place-items:center;width:clamp(64px,7vw,104px);aspect-ratio:1;border-radius:50%;background:var(--bg);color:var(--fg);transition:transform .5s var(--ease)}
+.try__go svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.try:hover{transform:translateY(-4px)}.try:hover .try__go{transform:rotate(45deg) scale(1.06)}
+.try:active{transform:translateY(0) scale(.99)}
+.try:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.try>div{min-width:0}
+@media (max-width:600px){.try{flex-direction:column;align-items:flex-start}.try__go{width:56px}}
+@media (prefers-reduced-motion:reduce){.try,.try__go{transition:none}}
+.kiosk{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,64px);align-items:center}
+.kiosk .figure{background:#E3E2E2}
+.kiosk .figure img{object-fit:contain}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);align-items:start}
+.flow li{display:flex;flex-direction:column;gap:12px}
+.flow img{border-radius:12px;width:100%}
+.ops{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:end}
+.ops img{width:100%;border-radius:12px}
+.ops figcaption{margin-top:8px;font-size:13px;color:var(--soft)}
+.closing{font-variation-settings:"wdth" 125;font-weight:820;font-size:clamp(44px,7vw,120px);line-height:.9;color:var(--bg)}
+.team{display:flex;flex-wrap:wrap;gap:8px 28px;font-variation-settings:"wdth" 118;font-weight:700;font-size:clamp(18px,1.6vw,24px);color:var(--white)}
+@media (max-width:860px){
+  .stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(3){padding-left:0;border-left:0}
+  .stats>div:nth-child(n+3){border-top:2px dotted color-mix(in oklab,var(--fg) 55%,transparent)}
+  .field{grid-template-columns:1fr 1fr}.field>figure:first-child{grid-column:span 2;grid-row:auto}.field>figure:first-child .figure{aspect-ratio:4/3}
+  .barriers{grid-template-columns:1fr 1fr}.roots,.touch,.kiosk{grid-template-columns:1fr}
+  .phones{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:1fr 1fr}
+  .ops{grid-template-columns:repeat(3,1fr)}.ops>figure:first-child{grid-column:span 3}
+  .change{font-size:14px}.change td:first-child{width:auto}
+}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:clamp(24px,7.2vw,40px)}.stats>div{padding-right:12px}.stats>div+div{padding-left:12px}.stats>div:nth-child(3){padding-left:0}.phones{grid-template-columns:1fr 1fr}.barriers{grid-template-columns:1fr}
+  .change thead{display:none}.change tr{display:block;border-top:1px solid color-mix(in oklab,var(--white) 18%,transparent);padding:12px 0}
+  .change td{display:block;border:0;padding:2px 0;width:auto!important}}
+</style></head>
+<body class="">
+<main>
+
+<section class="beat beat--hero xhero">
+  <div class="hero__top">
+    <p class="hero__kicker">Service design, team project</p>
+    <hr class="rule">
+    <h1 class="display d-xxl hero__title split-letters">Print &amp; Xerox</h1>
+    <hr class="rule hero__line">
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="images/app1.webp" alt="" width="440" height="950" style="--t:translateX(-50%) translateX(-78%) rotate(-9deg);--d:.15s">
+    <img src="images/app5.webp" alt="" width="440" height="950" style="--t:translateX(-50%) translateX(78%) rotate(9deg);--d:.3s">
+    <img src="images/app4.webp" alt="" width="440" height="950" style="--t:translateX(-50%) translateY(-6%);--d:0s">
+  </div>
+  <div class="hero__bottom">
+    <p class="meta">Our college print counter, redesigned so students can order, pay and collect their prints without asking again and again if they're ready.</p>
+    <a class="pill pill--big" href="#research">Read the research</a>
+  </div>
+</section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="stats reveal">
+    <div><b>150–200</b><span>students a day at one college counter</span></div>
+    <div><b>1–2</b><span>staff for orders, printing, binding and billing</span></div>
+    <div><b>65%</b><span>sometimes forget to mention a requirement</span></div>
+    <div><b>60%</b><span>have sent a wrong or old file</span></div>
+  </div>
+</div></section>
+
+<section id="research" class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-l">Four shops,<br>one pattern</h2>
+    <p>We sat in on 7 to 10 sessions without interrupting, surveyed 38 students and interviewed 4 operators: at our college counter and at three shops nearby, each run in a very different way.</p>
+  </div>
+  <div class="field reveal">
+    <figure><div class="figure"><img src="images/f-counter.webp" alt="A long queue of students at the college print counter" loading="lazy"></div><figcaption><b>Peak hour.</b> The queue at the college counter</figcaption></figure>
+    <figure><div class="figure"><img src="images/f-shiv.webp" alt="Front of Shiv Stationery and Xerox, covered in service signboards" loading="lazy"></div><figcaption><b>Shiv Stationery.</b> Orders tracked by memory and handwritten slips</figcaption></figure>
+    <figure><div class="figure"><img src="images/f-krishna.webp" alt="Krishna Stationery and Xerox shopfront" loading="lazy"></div><figcaption><b>Krishna Stationery.</b> One large order holds up the whole queue</figcaption></figure>
+    <figure><div class="figure"><img src="images/f-smart.webp" alt="An operator at Smart Print working at a computer beside the printer" loading="lazy"></div><figcaption><b>Smart Print.</b> “Final”, “Final2”, “Finalnew”: file chaos on WhatsApp</figcaption></figure>
+    <figure><div class="figure"><img src="images/f-college.webp" alt="The college counter operator at a desktop next to the copier" loading="lazy"></div><figcaption><b>College counter.</b> Multitasking is the operator's biggest challenge</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-m">Where it<br>breaks</h2>
+    <p>Our storyboard. A finished order enters a crowded counter, where cash, change and payment proof get mixed up with everything else.</p>
+  </div>
+  <figure class="story reveal"><img src="images/story.webp" alt="Seven-panel comic: an order is completed, the counter gets crowded, a student pays 500 rupees, waits for change, the operator asks what the order was, there is no proof of payment, and the student realises they are late for class" loading="lazy"></figure>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-l">Five insights,<br>two root causes</h2>
+    <p>We clustered everything we saw and heard on an affinity map, then built three personas and two journey maps from it.</p>
+  </div>
+  <ul class="barriers reveal">
+    <li><b>65%</b><h3>Requirements are fragmented</h3><p>Students forget to mention a spec.</p></li>
+    <li><b>60%</b><h3>File errors are common</h3><p>Students have sent a wrong or old file.</p></li>
+    <li><b>200</b><h3>Peak hours are the stress point</h3><p>Up to 200 students a day at one counter.</p></li>
+    <li><b>By hand</b><h3>Tracking is manual</h3><p>Slips, folders and memory. No system.</p></li>
+    <li><b>80%</b><h3>Students can't see the queue</h3><p>They ask about status, again and again.</p></li>
+  </ul>
+  <div class="roots reveal">
+    <p><span>Root cause 1</span>Unstructured order management</p>
+    <p><span>Root cause 2</span>Unclear systems and error-prone file submission</p>
+  </div>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="panel reveal">
+    <p class="quote" style="color:var(--bg)">College printing runs on informal messages and manual order tracking, so students can't see their place in the queue, while operators track every order by hand at peak hours.<cite style="color:#1d4a3d">Our problem statement</cite></p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-l">Redesigning<br>the service</h2>
+    <p>We mapped the whole service as a blueprint, from sending a file to collecting the prints, across 10 stages and 8 layers. Then we redesigned each stage around one official order channel.</p>
+  </div>
+  <figure class="paper reveal"><img src="images/blueprint.webp" alt="Service blueprint with ten stages across the top and rows for customer actions, touchpoints, frontstage, backstage and support processes" loading="lazy"></figure>
+  <table class="change reveal">
+    <thead><tr><th>Stage</th><th>Today</th><th>With ATLAS Print &amp; Xerox</th></tr></thead>
+    <tbody>
+      <tr><td>Submit</td><td>Scattered specs and wrong versions</td><td>One official channel, with an order ID made automatically</td></tr>
+      <tr><td>Confirm</td><td>65% forget a spec</td><td>A spec card and a preview of the file</td></tr>
+      <tr><td>Pay</td><td>No clear price</td><td>An itemised price, marked paid against the order</td></tr>
+      <tr><td>Status</td><td>“Ho gaya?”, asked again and again</td><td>A status board and an automatic ready message</td></tr>
+      <tr><td>Pickup at kiosk</td><td>Doesn't exist</td><td>Self-service on every floor, in real time</td></tr>
+      <tr><td>Pickup at counter</td><td>Prints searched for in piles</td><td>Filed by order ID in a set place</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-l">One order ID,<br>three touchpoints</h2>
+    <p>Every order gets an ID and a token the moment it's placed. The app, the floor kiosk and the counter ticket all read the same record.</p>
+  </div>
+  <ul class="touch reveal">
+    <li><h3>Student app</h3><p>Upload, set specs, see the live price, pay, get a token and track the job, inside the ATLAS campus app.</p><small>Fixes visibility and intake</small></li>
+    <li><h3>Floor kiosk</h3><p>A self-service print point on each floor. Scan the token, check the order, pay and collect from the tray.</p><small>Fixes the dependence on one operator</small></li>
+    <li><h3>Counter ticket</h3><p>Staffed jobs print an 80 mm thermal slip with the token, specs, price and a QR code that closes the order.</p><small>Fixes the operator's load</small></li>
+  </ul>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-m">Order, pay,<br>watch it print</h2>
+    <p>Each screen answers one of the problems from the research.</p>
+  </div>
+  <ol class="phones">
+    <li class="reveal"><img src="images/app1.webp" alt="App hub showing live kiosk status, a new print order button and the active job" loading="lazy"><h3><span>1</span>Hub</h3><p>Live kiosk status and the active job, so no one has to ask.</p></li>
+    <li class="reveal"><img src="images/app2.webp" alt="Print settings screen with tone, paper size, duplex, binding and copies as buttons" loading="lazy"><h3><span>2</span>Print settings</h3><p>Every spec is a tap, and the price updates live.</p></li>
+    <li class="reveal"><img src="images/app3.webp" alt="Review and pay screen with an itemised bill and SmartCard or UPI options" loading="lazy"><h3><span>3</span>Review and pay</h3><p>An itemised bill, then SmartCard or UPI.</p></li>
+    <li class="reveal"><img src="images/app4.webp" alt="Order confirmed screen with token number 03 and a QR code" loading="lazy"><h3><span>4</span>Token</h3><p>Token #03 and a QR code for the kiosk.</p></li>
+    <li class="reveal"><img src="images/app5.webp" alt="Live job tracking screen with milestones and a ready time" loading="lazy"><h3><span>5</span>Track</h3><p>Six milestones and an estimate of when it's ready.</p></li>
+  </ol>
+  <a class="try reveal" href="app.html" target="_blank" rel="noopener">
+    <div><span class="display d-l">Try the app<br>prototype</span><p>Tap Xerox in the bottom bar and place a print order. Opens in a new tab.</p></div>
+    <span class="try__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+  </a>
+</div></section>
+
+<section class="sec"><div class="wrap kiosk">
+  <figure class="figure reveal"><img src="images/kiosk-render.webp" alt="The white ATLAS print kiosk with a tilted touchscreen, print outlet, receipt flap and collection tray" loading="lazy"></figure>
+  <div class="reveal">
+    <h2 class="display d-l" style="margin-bottom:28px">A print point<br>on every floor</h2>
+    <ul class="facts">
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><h3>43-inch touchscreen</h3><p>Tilted towards a standing student. The kiosk is 1350 by 600 by 520 mm.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg></span><div><h3>Scan the token</h3><p>Hold the phone's QR under the scanner, or type the token in.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><div><h3>Print outlet and tray</h3><p>Prints drop into a collection tray, with a receipt from the flap.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><h3>Resets itself</h3><p>After 45 seconds idle, ready for the next student.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-m">Scan, verify,<br>print, collect</h2>
+    <p>Four screens on the kiosk, from token to tray.</p>
+  </div>
+  <ol class="flow">
+    <li class="reveal"><img src="images/ks1.webp" alt="Kiosk screen asking to scan the QR or enter the token on a keypad" loading="lazy"><h3><span>1</span>Scan</h3><p>Scan the QR, or enter the token.</p></li>
+    <li class="reveal"><img src="images/ks2.webp" alt="Kiosk screen showing the matched order details" loading="lazy"><h3><span>2</span>Verify</h3><p>Check that the order matches.</p></li>
+    <li class="reveal"><img src="images/ks3.webp" alt="Kiosk screen with print progress" loading="lazy"><h3><span>3</span>Print</h3><p>Live progress, page by page.</p></li>
+    <li class="reveal"><img src="images/ks4.webp" alt="Kiosk screen saying the prints are ready to collect from the tray" loading="lazy"><h3><span>4</span>Collect</h3><p>Prints are ready in the tray.</p></li>
+  </ol>
+  <a class="try reveal" href="kiosk.html" target="_blank" rel="noopener">
+    <div><span class="display d-l">Try the kiosk<br>prototype</span><p>Demo keys: operator <b>246810</b>, college staff <b>135790</b>. Opens in a new tab.</p></div>
+    <span class="try__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+  </a>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal">
+    <h2 class="display d-m">Behind the<br>counter</h2>
+    <p>Each order reaches the operator's desktop as a WhatsApp message with the token, specs and file. A key-protected ledger keeps dated records of every order.</p>
+  </div>
+  <div class="ops reveal">
+    <figure><img src="images/ops-wa.webp" alt="WhatsApp desktop showing an ATLAS Print order message with token, files and specs" loading="lazy"><figcaption>The order, as the operator receives it</figcaption></figure>
+    <figure><img src="images/ops-home.webp" alt="Operator home screen" loading="lazy"><figcaption>What both sides see</figcaption></figure>
+    <figure><img src="images/ops-auth.webp" alt="Operator security key screen" loading="lazy"><figcaption>A key for privacy</figcaption></figure>
+    <figure><img src="images/ops-ledger.webp" alt="Operator ledger with total orders, money collected and order records" loading="lazy"><figcaption>Dated records to tally orders</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <div class="panel reveal"><p class="closing">Less waiting.<br>More doing.</p></div>
+</div></section>
+
+<section class="sec--tight"><div class="wrap">
+  <p class="small muted" style="margin-bottom:12px">Team</p>
+  <div class="team reveal"><span>Aryan Pillai</span><span>Mrinalini N Nambiar</span><span>Niyati Shah</span></div>
+</div></section>
+
+<div class="wrap"><a class="next" href="../anchor/index.html"><p class="small">Next project</p><span class="display d-xl">Anchor</span></a></div>
+</main>
+<footer class="foot"><span>© 2026 Aryan Pillai, Industrial Design, ISDI Atlas SkillTech University, Mumbai</span><span><a href="mailto:arynndzns@gmail.com">arynndzns@gmail.com</a></span></footer>
+<script>
+/* Dependency-free scroll engine for the showcase pages.
+   window.POSES = [{x,y,r,s,img,o}] — one pose per beat of the [data-tumble] section.
+   x/y are fractions of viewport width/height, r degrees, s scale, img = visible image index. */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  const ease = t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const mobile = ()=>innerWidth<700;
+
+  // Split hero title into letters for the one load moment.
+  document.querySelectorAll('.split-letters').forEach(el=>{
+    const text = el.textContent.trim(); let n = 0;
+    el.setAttribute('aria-label', text);
+    el.innerHTML = text.split(/\s+/).map(w=>'<span aria-hidden="true" class="w">'+[...w].map(c=>'<span class="ch" style="--i:'+(n++)+'">'+c+'</span>').join('')+'</span>').join(' ');
+  });
+  requestAnimationFrame(()=>document.documentElement.classList.add('loaded'));
+
+  // Quiet reveals for supporting blocks.
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+  const jobs = [];
+  // progress of an element as it scrolls: 0 when its top hits `start`, 1 when its bottom hits `end`
+  const prog = (el,mode)=>{
+    const r = el.getBoundingClientRect(), vh = innerHeight;
+    if(mode==='pin') return clamp(-r.top/(r.height-vh||1));
+    if(mode==='through') return clamp((vh-r.top)/(r.height+vh));
+    return clamp((vh*.85-r.top)/(vh*.7));
+  };
+
+  // Tumble
+  const tumble = document.querySelector('[data-tumble]');
+  const poses = window.POSES;
+  if(tumble && poses && poses.length){
+    const obj = tumble.querySelector('.tumble__obj');
+    const imgs = [...obj.querySelectorAll('img')];
+    const xs = [...tumble.querySelectorAll('[data-scrub-x]')];
+    const offs = [...tumble.querySelectorAll('[data-scrub-offset]')];
+    const fades = [...tumble.querySelectorAll('[data-scrub-fade]')];
+    const n = poses.length-1;
+    let cur = 0;
+    jobs.push(()=>{
+      const target = reduce ? 0 : prog(tumble,'pin')*n;
+      cur = Math.abs(target-cur)<.0005 ? target : lerp(cur,target,.14);
+      const i = Math.min(n-1,Math.floor(cur)), f = n? ease(clamp(cur-i)) : 0;
+      const a = poses[i], b = poses[Math.min(n,i+1)], photo = obj.classList.contains("is-photo");
+      const k = mobile() ? (photo ? 1 : .42) : 1, ky = mobile() ? (photo ? (innerWidth/1.5)/innerHeight : .55) : 1;
+      const x = lerp(a.x||0,b.x||0,f)*innerWidth*k, y = lerp(a.y||0,b.y||0,f)*innerHeight*ky;
+      const r = lerp(a.r||0,b.r||0,f), s = lerp(a.s||1,b.s||1,f);
+      obj.style.transform = `translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${s})`;
+      if(imgs.length>1){
+        const ia = a.img||0, ib = b.img||0, t = clamp((cur-i-.3)/.35);
+        imgs.forEach((im,j)=>{im.style.opacity = ia===ib ? (j===ia?1:0) : (j===ia?1-t:j===ib?t:0)});
+      }
+      xs.forEach(el=>{const [s0,s1]=(el.dataset.scrubAt||'0,'+n).split(',').map(Number);
+        el.setAttribute('transform',`translate(${ease(clamp((cur-s0)/(s1-s0)))*+el.dataset.scrubX} 0)`)});
+      offs.forEach(el=>{const [o0,o1]=el.dataset.scrubOffset.split(',').map(parseFloat);
+        el.setAttribute('startOffset',lerp(o0,o1,cur/n)+'%')});
+      fades.forEach(el=>{const [s0,s1]=el.dataset.scrubFade.split(',').map(Number);el.style.opacity=1-clamp((cur-s0)/(s1-s0))});
+      document.querySelectorAll('[data-scrub-label]').forEach(el=>{const [a0,b0,th]=el.dataset.scrubLabel.split('|');el.textContent=cur>=+th?b0:a0});
+    });
+  }
+
+  // Colour shift between two worlds (watch page). data-shift='{"--bg":["#a","#b"],...}'
+  const hex = h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const mix = (a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],t)).toString(16).padStart(2,'0')).join('');
+  document.querySelectorAll('[data-shift]').forEach(sec=>{
+    const map = JSON.parse(sec.dataset.shift);
+    jobs.push(()=>{const t = reduce ? (sec.getBoundingClientRect().top<innerHeight*.5?1:0) : ease(prog(sec,'enter'));
+      for(const k in map) document.body.style.setProperty(k,mix(map[k][0],map[k][1],t))});
+  });
+
+  // Window reveal: an image opening from an inset to full bleed while pinned.
+  document.querySelectorAll('[data-window]').forEach(el=>{
+    const img = el.querySelector('img');
+    jobs.push(()=>{const t = reduce?1:ease(prog(el,'pin'));
+      const v = lerp(16,0,t), h = lerp(26,0,t), rad = lerp(28,0,t);
+      img.style.clipPath = `inset(${v}% ${h}% ${v}% ${h}% round ${rad}px)`;
+      img.style.transform = `scale(${lerp(1.16,1,t)})`;});
+  });
+
+  // Gentle parallax.
+  if(!reduce) document.querySelectorAll('[data-drift]').forEach(el=>{
+    jobs.push(()=>{const t = prog(el.parentElement,'through'); el.style.transform=`translate3d(0,${lerp(-1,1,t)*+el.dataset.drift}%,0)`});
+  });
+
+  const tick = ()=>{jobs.forEach(j=>j()); requestAnimationFrame(tick)};
+  if(jobs.length) requestAnimationFrame(tick);
+})();
+
+</script>
+<script>
+/* inside the portfolio: menu links switch project in the parent page instead of loading the standalone showcase */
+(function(){ if (window.parent === window) return;
+  var map = {"anchor":"anchor","terragrip":"terragrip","edgeside":"edgeside","flowsofa":"flowsofa","pen-packaging":"packaging","shukti-tara":"watch","puc":"puc","xerox":"xerox"};
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="../"]'); if (!a) return;
+    var m = a.getAttribute("href").match(/^\.\.\/([\w-]+)\/index\.html/);
+    e.preventDefault();
+    window.parent.postMessage(m && map[m[1]] ? { showcase: map[m[1]] } : { showcase: "close" }, "*");
+  });
+})();
+</script><script src="../../cursor.js"></script><script src="../fit.js"></script>
+</body></html>

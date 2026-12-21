@@ -162,6 +162,14 @@
       blocks: [],
     },
     {
+      id: "xerox", no: "06", ord: 5.5, shelf: "projects", title: "Print & Xerox", spine: "Print & Xerox", cat: "service", catLabel: "Service design",
+      book: { c: "#16223a", ink: "#01d09c", h: 46, w: 200, mark: "06", pose: "lying" },
+      sub: "A campus print and Xerox service, redesigned around one order ID",
+      cover: "xerox-hero", pos: "50% 50%", thumb: "xerox-hero", accent: "#01a87e",
+      meta: [["Focus", "Service design"], ["Team", "Aryan Pillai, Mrinalini N Nambiar, Niyati Shah"], ["Research", "Survey of 38 students, 4 operator interviews"], ["Scope", "Student app, floor kiosk and operator ledger"]],
+      blocks: [],
+    },
+    {
       id: "sketching", no: "S3", ord: 8, shelf: "misc", title: "Sketching", cat: "skill", catLabel: "Skill showcase",
       book: { c: "#e8b931", ink: "#2a2310", h: 90, w: 52, mark: "SK" },
       sub: "Pencil, pen, marker and digital sketches, from form studies to finished renders",
@@ -640,7 +648,7 @@
   }
 
   // project id → folder in showcases/
-  const SHOWCASE = { anchor: "anchor", terragrip: "terragrip", edgeside: "edgeside", flowsofa: "flowsofa", packaging: "pen-packaging", watch: "shukti-tara", puc: "puc" };
+  const SHOWCASE = { anchor: "anchor", terragrip: "terragrip", edgeside: "edgeside", flowsofa: "flowsofa", packaging: "pen-packaging", watch: "shukti-tara", puc: "puc", xerox: "xerox" };
   // the showcase's own menu asks to switch project or go back to the shelves
   addEventListener("message", (e) => {
     const s = e.data && e.data.showcase;

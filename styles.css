@@ -198,6 +198,9 @@ p { text-wrap: pretty; }
 .book.lying .bk-title { writing-mode: horizontal-tb; transform: none; flex: 1; justify-content: center; padding: 0 8px; }
 .book.lying .bk-no { margin: 0 12px 0 0; }
 .book.lying:hover, .book.lying:focus-visible { transform: translateX(-12px); }
+/* the PUC and Printing Service books lift instead; lifting the lower one carries the book resting on it */
+#stackProjects .book.lying:hover, #stackProjects .book.lying:focus-visible,
+#stackProjects:has(.book.lying:last-child:is(:hover, :focus-visible)) .book.lying:first-child { transform: translateY(-10px); }
 
 :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 /* realism pass: cloth grain, a rounded spine with caps at head and tail, thin gilt rules, lined page edges, a contact shadow */

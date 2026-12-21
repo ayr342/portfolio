@@ -291,7 +291,7 @@
     b.style.setProperty("--h", bk.h);
     b.style.setProperty("--w", bk.w);
     b.setAttribute("aria-label", `Open ${p.title}: ${p.sub}`);
-    b.innerHTML = `<span class="bk-face"><span class="bk-stripes"></span><span class="bk-title">${esc(p.spine || p.title)}</span><span class="bk-no">${esc(bk.mark)}</span></span>`;
+    b.innerHTML = `<span class="bk-top"></span><span class="bk-sd bk-l"></span><span class="bk-sd bk-r"></span><span class="bk-face"><span class="bk-stripes"></span><span class="bk-title">${esc(p.spine || p.title)}</span><span class="bk-no">${esc(bk.mark)}</span></span>`;
     b.addEventListener("focus", () => showNow(i));
     b.addEventListener("click", (e) => {
       if (dragJustEnded) { e.preventDefault(); return; }
@@ -317,6 +317,16 @@
   let dragJustEnded = false, physAwake = true;
   function measure() {
     bodies.forEach((B) => { B.h = B.el.offsetHeight; B.x = B.el.offsetLeft; B.w = B.el.offsetWidth; });
+    // a leaning book tips until its top corner rests on the book to its left (or on that book's top corner)
+    bodies.forEach((B, k) => {
+      const A = bodies[k - 1];
+      if (!B.el.classList.contains("lean") || !A || A.shelf !== B.shelf) return;
+      const gap = Math.max(0, B.x - (A.x + A.w)) + 1;
+      let th = Math.asin(Math.min(1, gap / B.h));
+      if (A.h < B.h * Math.cos(th)) th = Math.atan(gap / A.h);
+      B.th0 = -th / RAD;
+      if (!B.drag) B.th = B.th0;
+    });
   }
   measure();
   addEventListener("resize", () => { measure(); physAwake = true; });
